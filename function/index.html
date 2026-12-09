@@ -9,8 +9,7 @@
 :root {
   --bg: #f6f7f3; --surface: #ffffff; --fg: #1b2420; --muted: #5d6b64; --line: #dfe4dc;
   --board: #234a3c; --board-fg: #f1f5ee; --board-muted: #b5cabd;
-  --accent: #1f6f54; --accent-soft: #e3f0e8; --clip: #b3261e; --clip-soft: #fbecea;
-  --ebs: #2f5aa8; --ebs-soft: #e6edf8; --done: #8a968f;
+  --accent: #1f6f54; --accent-soft: #e3f0e8; --clip: #b3261e; --clip-soft: #fbecea;  --done: #8a968f;
   --font-text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -18,15 +17,13 @@
   :root:not([data-theme="light"]) {
     --bg: #121815; --surface: #1a221e; --fg: #e6ece7; --muted: #9aa8a0; --line: #2b3630;
     --board: #1d3b30; --board-fg: #eef3ec; --board-muted: #a5bbae;
-    --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220;
-    --ebs: #9db8ef; --ebs-soft: #1e2840; --done: #6f7c75; color-scheme: dark;
+    --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220;  --done: #6f7c75; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #121815; --surface: #1a221e; --fg: #e6ece7; --muted: #9aa8a0; --line: #2b3630;
   --board: #1d3b30; --board-fg: #eef3ec; --board-muted: #a5bbae;
-  --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220;
-  --ebs: #9db8ef; --ebs-soft: #1e2840; --done: #6f7c75; color-scheme: dark;
+  --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220;  --done: #6f7c75; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -92,9 +89,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .shot { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--clip-soft); border: 1px solid var(--line); }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .shot small { position: absolute; right: 4px; bottom: 4px; background: #111a16; color: #f1f5ee; font-family: var(--font-data); font-size: .72rem; padding: 0 .3rem; border-radius: 3px; }
-.shot.ebs { background: var(--ebs-soft); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .1rem; padding: .6rem .7rem; }
-.shot.ebs b { color: var(--ebs); font-size: .78rem; font-weight: 600; letter-spacing: .03em; }
-.shot.ebs strong { color: var(--fg); font-size: 1.35rem; line-height: 1.15; font-weight: 700; }
 .vtitle { font-size: .88rem; line-height: 1.35; }
 .vid a:hover .vtitle { text-decoration: underline; }
 .vrow { display: flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--muted); }
@@ -156,7 +150,6 @@ footer a { color: var(--accent); }
 
   <footer>
     <span>유튜브 강의는 각 채널의 공개 재생목록에서 함수 단원만 골랐습니다 (2026년 12월 10일 확인). 체크 표시는 이 기기의 브라우저에만 저장됩니다.</span>
-    <span>EBS 강좌를 학년별로 더 보려면 <a href="https://lmh8106.github.io/ebs-function-map/" target="_blank" rel="noopener">EBS 함수 강좌 지도</a>를 참고하세요.</span>
   </footer>
 </main>
 
@@ -182,14 +175,11 @@ const UNITS = [
  {k:"u8", g:"고1 · 공통수학2", n:"무리함수", eq:"y = √(a(x − p)) + q",
   c:["근호 안이 0 이상이어야 해서 정의역이 정해진다","y = √(ax)의 그래프가 a의 부호에 따라 어느 쪽으로 뻗는지 안다","y = √(a(x − p)) + q는 점 (p, q)에서 시작한다"]}
 ];
-const E = (code, title, sec, url, label) => ({e: code, t: title, s: sec, url, label});
-const EBSI = "https://www.ebsi.co.kr/";
-const ha = (n, t, mmss) => { const [m, s] = mmss.split(":").map(Number); return E("h" + n, t, m * 60 + s, EBSI, "50일 수학(하) " + n + "강"); };
 const Y = (y, t, s) => ({y, t, s});
 const ROUNDS = [
  {k:"r1", tab:"1회독 · 정승제", name:"1회독 · 정승제", src:"유튜브 EBSi 채널 · 정승제 50일 수학 클립과 고등예비과정 전체 강의",
   why:"수학을 포기하려던 학생을 위한 강의입니다. 공식보다 ‘왜 그런지’를 먼저 이야기해서 첫 회독에 맞습니다. 중학 단원은 10~25분짜리 50일 수학 클립으로, 고1 단원은 45분짜리 「고등예비과정」 전체 강의로 듣습니다.",
-  how:"모두 유튜브라 로그인 없이 바로 재생됩니다. EBSi에 로그인할 수 있다면 「50일 수학 수학(하)」 01~14강과 34강도 같은 범위입니다.",
+  how:"모두 유튜브 영상이라 로그인 없이 바로 재생됩니다.",
   u:{
    u1:{main:[Y("wX-lQmsNOKI","순서쌍",347),Y("zE5H4zRFN2E","좌표평면",489),Y("i23cXyqOuNg","사분면 결정하기",254),Y("dmHKraYgSIU","그래프 해석하기",265),Y("s-zb1d8g6Og","정비례의 뜻",311),Y("CjpbZOCKPAA","정비례 관계의 그래프",359),Y("sjxXaifl6lY","반비례의 뜻",275),Y("EAFWQSKEkzM","반비례 관계의 그래프",312)],
        note:"이 단원은 정승제 선생님 영상이 없어서 EBS 공식 유튜브 「수학의 답: 중학 1학년」의 5분 안팎 개념 영상으로 대신합니다."},
@@ -226,18 +216,15 @@ try { view = localStorage.getItem("fn3-view") || "r1"; } catch (e) {}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const hm = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? `${h}시간 ${m}분` : `${m}분`; };
-const itemId = i => i.y || i.e;
+const itemId = i => i.y;
 const allItems = r => Object.values(r.u).flatMap(u => u.main);
 
 function card(r, i, small) {
   const id = r.k + ":" + itemId(i), on = !!done[id];
-  const href = i.y ? `https://www.youtube.com/watch?v=${i.y}${i.at ? `&t=${i.at}s` : ""}` : i.url;
-  const shot = i.y
-    ? `<span class="shot"><img src="../thumbs/${i.y}.jpg" alt="" loading="lazy" width="320" height="180"><small>${mmss(i.s)}</small></span>`
-    : `<span class="shot ebs"><b>${esc(i.label.split(" ")[0] === "EBS" ? i.label : "EBSi")}</b><strong>${esc(i.label.startsWith("50일") ? i.label.replace("50일 수학(하) ", "") : "중1")}</strong><small>${hm(i.s)}</small></span>`;
-  const sub = i.y || !i.label.startsWith("50일") ? "" : `<span class="vrow">${esc(i.label)}</span>`;
+  const href = `https://www.youtube.com/watch?v=${i.y}${i.at ? `&t=${i.at}s` : ""}`;
+  const shot = `<span class="shot"><img src="../thumbs/${i.y}.jpg" alt="" loading="lazy" width="320" height="180"><small>${mmss(i.s)}</small></span>`;
   const check = small ? "" : `<label class="vrow"><input type="checkbox" data-id="${id}" ${on ? "checked" : ""}> 다 들었어요</label>`;
-  return `<li class="vid${on ? " done" : ""}" data-card="${id}"><a href="${href}" target="_blank" rel="noopener">${shot}<span class="vtitle">${esc(i.t)}</span></a>${sub}${check}</li>`;
+  return `<li class="vid${on ? " done" : ""}" data-card="${id}"><a href="${href}" target="_blank" rel="noopener">${shot}<span class="vtitle">${esc(i.t)}</span></a>${check}</li>`;
 }
 function unitBlock(u, inner, total) {
   const pre = u.pre ? `<p class="pre">먼저 알아야 할 것: ${u.pre.map(([n, k]) => `<a href="../#row-${k}">${esc(n)}</a>`).join(", ")} (50일 수학 진도표로 이동)</p>` : "";
