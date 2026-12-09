@@ -65,6 +65,17 @@ main { padding-block: 1.25rem 3rem; display: flex; flex-direction: column; gap: 
 .tools button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .tools .reset { margin-left: auto; color: var(--muted); }
 
+.path { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+.path h2 { font-size: 1.05rem; margin: 0; }
+.path p { margin: 0; color: var(--muted); font-size: .9rem; max-width: 65ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5rem; }
+.steps a { display: flex; flex-direction: column; gap: .1rem; height: 100%; text-decoration: none; padding: .55rem .7rem; border-radius: 6px; background: var(--accent-soft); }
+.steps b { font-weight: 600; color: var(--accent); font-size: .92rem; }
+.steps span { font-size: .82rem; color: var(--fg); }
+.steps a:hover b { text-decoration: underline; }
+.path .path-note { font-size: .82rem; }
+.row { scroll-margin-top: 1rem; }
+.row:target { background: var(--accent-soft); }
 section h2 { font-size: 1.15rem; margin: 0; font-weight: 700; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--fg); }
 .sec-head span { font-family: var(--font-data); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -124,9 +135,24 @@ footer { color: var(--muted); font-size: .82rem; }
     </ul>
   </div>
 
+  <section class="path" aria-labelledby="path-title">
+    <h2 id="path-title">함수가 약할 때 듣는 순서</h2>
+    <p>수학(하) 01~14강이 함수 단원입니다. 앞 단계가 흔들리면 뒤가 안 풀리니, 아래 순서대로 듣고 막히면 한 단계 앞으로 돌아가세요.</p>
+    <ol class="steps">
+      <li><a href="#row-h01"><b>1단계 · 함수란 무엇인가</b><span>하 01강 · 대응, 함수가 되는 조건</span></a></li>
+      <li><a href="#row-h02"><b>2단계 · 일차함수</b><span>하 02~04강 · 기울기, y절편, 그래프 그리기</span></a></li>
+      <li><a href="#row-h04"><b>3단계 · 이차함수</b><span>하 04~07강 · 꼭짓점, 축, 최대·최소</span></a></li>
+      <li><a href="#row-h08"><b>4단계 · 고1 함수</b><span>하 08~11강 · 정의역·치역, 일대일함수, 합성함수, 역함수</span></a></li>
+      <li><a href="#row-h34"><b>준비 · 평행이동과 대칭이동</b><span>하 34강 · 5단계 전에 들으면 그래프가 쉬워집니다</span></a></li>
+      <li><a href="#row-h12"><b>5단계 · 분수·무리함수</b><span>하 12~14강 · 기본형을 평행이동한 그래프</span></a></li>
+    </ol>
+    <p class="path-note">하 06·07·14강은 유튜브 클립이 없습니다. 이 세 강은 EBSi에서 전체 강의를 들어야 합니다.</p>
+  </section>
+
   <div class="tools">
     <button type="button" id="f-all" aria-pressed="true">전체 80강</button>
     <button type="button" id="f-clip" aria-pressed="false">클립 있는 강만</button>
+    <button type="button" id="f-func" aria-pressed="false">함수 단원만</button>
     <button type="button" id="f-todo" aria-pressed="false">안 들은 강만</button>
     <button type="button" id="f-reset" class="reset">체크 모두 지우기</button>
   </div>
@@ -198,16 +224,16 @@ const SANG = [
 ["45","절대 부등식","42:13",[["Y1S7qfuoUEw","산술기하평균, 두 수의 합과 곱",834,"수학개념 · EBSi"],["UueIkQm6dYk","산술기하평균 제대로 써먹는 법",954,"수학개념 · EBSi"],["hirqKIbvpg4","코시-슈바르츠 부등식",716,"수학개념 · EBSi"]]]
 ];
 const HA = [
-["01","함수의 뜻","43:09",[["TPeihihmJ9Y","‘함수의 그래프’ 10분 요약",657]]],
+["01","함수의 뜻","43:09",[["TPeihihmJ9Y","‘함수의 그래프’ 10분 요약",657],["1-OSDjIae1s","함수를 처음 배우는 것처럼 다시 시작",653,"수학개념 · EBSi"]]],
 ["02","일차함수의 그래프(1)","41:29",[["BD7zo_ZFtkE","‘다항함수’의 기본 개념, 일차함수 끝내기",518],["aJ0RXUJh_-8","일차함수의 필수 조건 ‘기울기’",1380]]],
-["03","일차함수의 그래프(2)","46:41",[["5Yo8mkqnk_w","일차함수 & 일차방정식 10분 만에 끝내기",672]]],
-["04","일차함수의 그래프(3), 이차함수의 기본형","45:04",[["rwgAlUJqo6A","이차함수 태초의 상태",834]]],
-["05","이차함수의 표준형","43:53",[["A6MDR3vNHpo","이차함수의 필수조건 ‘평행이동’",957],["yhLYkDcYIpQ","이차함수 그래프, 꼭짓점 구하는 방법",866]]],
+["03","일차함수의 그래프(2)","46:41",[["5Yo8mkqnk_w","일차함수 & 일차방정식 10분 만에 끝내기",672],["tA52N36wt-M","일차함수의 그래프",1833,"아무나 수학 · 승제튜브"]]],
+["04","일차함수의 그래프(3), 이차함수의 기본형","45:04",[["rwgAlUJqo6A","이차함수 태초의 상태",834],["LLWucAoYLRY","이차함수 한 번에 이해되는 영상",629,"수학개념 · EBSi"]]],
+["05","이차함수의 표준형","43:53",[["A6MDR3vNHpo","이차함수의 필수조건 ‘평행이동’",957],["yhLYkDcYIpQ","이차함수 그래프, 꼭짓점 구하는 방법",866],["r-Fg3oIPpD8","이차함수는 무조건 ‘선대칭’",1039,"수학개념 · EBSi"],["b1jGwLtC0kk","이차함수 (기본형부터 대칭까지)",1695,"고1 개념 끝장내기 · EBSi"]]],
 ["06","이차함수의 최대최소","43:29",[]],
 ["07","이차함수와 이차방정식의 관계","44:51",[]],
-["08","함수의 뜻과 그래프","46:43",[["TI75fW6w71k","함수가 되려면 필요한 두 가지 조건",671]]],
-["09","합성함수의 뜻","46:14",[["jtPiuWPf0Cg","생선님의 합성함수",1429]]],
-["10","역함수의 뜻","43:26",[["S8ZDUcexPlI","‘역함수’란 무엇인가",597]]],
+["08","함수의 뜻과 그래프","46:43",[["TI75fW6w71k","함수가 되려면 필요한 두 가지 조건",671],["Zzpzd5j09J4","함수의 뜻과 조건 (콜라 버튼 비유)",823,"수학개념 · EBSi"],["dYPtxdq1bNs","그래프로 정의역과 치역 찾기",791,"수학개념 · EBSi"],["-HcCNLQvLJ4","일대일함수의 조건",917,"수학개념 · EBSi"],["spt4fLBIylk","항등함수",238,"수학개념 · EBSi"],["ZDaYiJWWOMg","상수함수",331,"수학개념 · EBSi"]]],
+["09","합성함수의 뜻","46:14",[["jtPiuWPf0Cg","생선님의 합성함수",1429],["1iJKnHG7NYk","합성함수 1",1060,"수학개념 · EBSi"],["MN33WUlmS6U","합성함수 2 (껍데기와 알맹이)",1212,"수학개념 · EBSi"]]],
+["10","역함수의 뜻","43:26",[["S8ZDUcexPlI","‘역함수’란 무엇인가",597],["AfsTUdUfLKQ","역함수의 뜻, 전제조건, 구하는 방법",939,"수학개념 · EBSi"]]],
 ["11","역함수의 여러 가지 성질","47:28",[["or0DCgZ6XGo","역함수의 성질 이해하기",572,"수학개념 · EBSi"],["Hm57NJVfTy0","역함수의 교점 쉽게 구하는 법",752,"수학개념 · EBSi"]]],
 ["12","분수함수의 그래프","46:22",[["2HHZ-b2hmFI","‘유리함수’와 ‘무리함수’의 뜻",542,"수학개념 · EBSi"]],"그래프 그리기보다 뜻을 다루는 클립입니다."],
 ["13","무리함수의 그래프(1)","48:33",[["2HHZ-b2hmFI","‘유리함수’와 ‘무리함수’의 뜻",542,"수학개념 · EBSi"]],"12강과 같은 클립입니다."],
@@ -231,7 +257,7 @@ const HA = [
 ["31","두 점 사이의 거리, 내분점","44:32",[["_K4YH6c0GRk","두 점 사이의 거리 완벽 정리",1072]]],
 ["32","직선의 방정식","50:14",[["FGeR51VYfdY","두 직선이 수직일 조건",749]]],
 ["33","원의 방정식","50:02",[["2kcycGNYWls","‘원의 방정식’ 10분 정리",691]]],
-["34","원과 접선, 평행이동과 대칭이동","60:28",[["gj_akY8Vgh4","평행이동 완벽 요약",1158]]]
+["34","원과 접선, 평행이동과 대칭이동","60:28",[["gj_akY8Vgh4","평행이동 완벽 요약",1158],["XpQ3wiDE6Nk","평행이동과 대칭이동",1757,"아무나 수학 · 승제튜브"],["E9DWikwNRc4","대칭이동",1345,"고1 개념 끝장내기 · EBSi"]],"함수 그래프를 옮기는 방법이라 분수·무리함수(12~14강) 전에 들으면 좋습니다."]
 ];
 const EXTRA = [
 ["Mp1Xy92GV5c","‘부등식의 영역’ 15분 정리",990],
@@ -254,7 +280,7 @@ function build(listId, data, prefix, label) {
     const links = clips.length
       ? clips.map(clipLink).join("")
       : `<a class="search" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">유튜브에서 검색<small>맞는 클립 없음</small></a>`;
-    return `<li class="row${done[id] ? " done" : ""}" data-id="${id}" data-clips="${clips.length}">
+    return `<li class="row${done[id] ? " done" : ""}" id="row-${id}" data-id="${id}" data-clips="${clips.length}">
       <input type="checkbox" id="c-${id}" ${done[id] ? "checked" : ""} aria-label="${label} ${no}강 수강 완료">
       <span class="no">${no}강</span>
       <div class="body"><label class="title" for="c-${id}">${esc(title)}</label>${flag ? `<span class="flag">${esc(flag)}</span>` : ""}<div class="clips">${links}</div></div>
@@ -281,16 +307,25 @@ function refresh() {
   document.getElementById("h-ha").textContent = `수강 ${count(HA, "h")}/${HA.length} · 클립 있는 강 ${cov(HA)}`;
   rows.forEach(r => {
     r.classList.toggle("done", !!done[r.dataset.id]);
-    r.hidden = (filter === "clip" && r.dataset.clips === "0") || (filter === "todo" && !!done[r.dataset.id]);
+    const id = r.dataset.id, isFunc = /^h(0\d|1[0-4]|34)$/.test(id);
+    r.hidden = (filter === "clip" && r.dataset.clips === "0") || (filter === "todo" && !!done[id]) || (filter === "func" && !isFunc);
+  });
+  document.querySelectorAll("main section").forEach(sec => {
+    const rs = [...sec.querySelectorAll(".row")];
+    if (rs.length) sec.hidden = filter === "func" ? !rs.some(r => r.dataset.id && !r.hidden) : rs.every(r => r.hidden);
   });
 }
+document.querySelectorAll(".steps a").forEach(a => a.addEventListener("click", () => {
+  const row = document.querySelector(a.getAttribute("href"));
+  if (row && row.hidden) document.getElementById("f-all").click();
+}));
 document.addEventListener("change", e => {
   const r = e.target.closest(".row[data-id]");
   if (!r) return;
   if (e.target.checked) done[r.dataset.id] = 1; else delete done[r.dataset.id];
   save(); refresh();
 });
-const fbtn = { all: "f-all", clip: "f-clip", todo: "f-todo" };
+const fbtn = { all: "f-all", func: "f-func", clip: "f-clip", todo: "f-todo" };
 Object.entries(fbtn).forEach(([k, id]) => document.getElementById(id).addEventListener("click", () => {
   filter = k;
   Object.entries(fbtn).forEach(([k2, id2]) => document.getElementById(id2).setAttribute("aria-pressed", String(k2 === k)));
