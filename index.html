@@ -1,0 +1,301 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>50일 수학 유튜브 진도표</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 칠판색 머리띠 아래에 강의 한 줄 = 체크 · 강 번호 · 제목/클립 · 시간. 좁은 화면에서는 시간이 제목 아래로 내려간다. */
+:root {
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --fg: #1b2420;
+  --muted: #5d6b64;
+  --line: #dfe4dc;
+  --board: #234a3c;
+  --board-fg: #f1f5ee;
+  --board-muted: #b5cabd;
+  --accent: #1f6f54;
+  --accent-soft: #e3f0e8;
+  --clip: #b3261e;
+  --clip-soft: #fbeceA;
+  --done: #8a968f;
+  --font-text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121815; --surface: #1a221e; --fg: #e6ece7; --muted: #9aa8a0; --line: #2b3630;
+    --board: #1d3b30; --board-fg: #eef3ec; --board-muted: #a5bbae;
+    --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220; --done: #6f7c75;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121815; --surface: #1a221e; --fg: #e6ece7; --muted: #9aa8a0; --line: #2b3630;
+  --board: #1d3b30; --board-fg: #eef3ec; --board-muted: #a5bbae;
+  --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220; --done: #6f7c75;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: 15px; line-height: 1.55; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.board { background: var(--board); color: var(--board-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.25rem); padding-bottom: 1.75rem; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.board h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; font-weight: 700; text-wrap: balance; }
+.board p { margin: 0; color: var(--board-muted); max-width: 60ch; }
+.tally { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.1rem; font-family: var(--font-data); font-size: .85rem; color: var(--board-muted); font-variant-numeric: tabular-nums; }
+.tally b { color: var(--board-fg); font-weight: 500; }
+.bar { height: 6px; background: rgba(255,255,255,.16); border-radius: 3px; margin-top: .7rem; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--board-fg); border-radius: 3px; transition: width .25s; }
+
+main { padding-block: 1.25rem 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; color: var(--muted); font-size: .9rem; }
+.note strong { color: var(--fg); font-weight: 600; }
+.note ul { margin: .4rem 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+
+.tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.tools button { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.tools button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tools .reset { margin-left: auto; color: var(--muted); }
+
+section h2 { font-size: 1.15rem; margin: 0; font-weight: 700; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--fg); }
+.sec-head span { font-family: var(--font-data); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+ol.list { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: auto 3.1rem minmax(0, 1fr) auto; gap: .2rem .7rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.row input { width: 1.1rem; height: 1.1rem; margin: .22rem 0 0; accent-color: var(--accent); cursor: pointer; }
+.no { font-family: var(--font-data); font-size: .85rem; color: var(--muted); padding-top: .12rem; font-variant-numeric: tabular-nums; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: .4rem; }
+.title { font-weight: 500; cursor: pointer; }
+.len { font-family: var(--font-data); font-size: .8rem; color: var(--muted); padding-top: .15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clips { display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; }
+.clip, .search { display: inline-flex; align-items: baseline; gap: .45rem; max-width: 100%; text-decoration: none; font-size: .87rem; border-radius: 6px; padding: .22rem .55rem; }
+.clips:has(.clip) { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; align-items: start; width: 100%; max-width: 560px; }
+.clip { display: flex; flex-direction: column; align-items: stretch; gap: .3rem; padding: 0; border-radius: 0; color: var(--clip); min-width: 0; }
+.clip .shot { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--clip-soft); border: 1px solid var(--line); }
+.clip .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clip .shot small { position: absolute; right: 4px; bottom: 4px; background: #111a16; color: #f1f5ee; padding: 0 .3rem; border-radius: 3px; }
+.clip > span:last-child { color: var(--fg); font-weight: 400; line-height: 1.35; font-size: .85rem; }
+.clip > span:last-child::before { content: "▶ "; font-size: .65rem; color: var(--clip); }
+.clip small, .search small { font-family: var(--font-data); font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.clip:hover > span:last-child, .search:hover { text-decoration: underline; }
+.search { color: var(--muted); border: 1px dashed var(--line); }
+.row.done .title { color: var(--done); text-decoration: line-through; }
+.flag { font-size: .78rem; color: var(--muted); }
+footer { color: var(--muted); font-size: .82rem; }
+@media (max-width: 520px) {
+  .row { grid-template-columns: auto 2.6rem minmax(0, 1fr); }
+  .len { grid-column: 3; padding-top: 0; }
+  .board h1 { font-size: 1.55rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="board">
+  <div class="wrap">
+    <h1>50일 수학 유튜브 진도표</h1>
+    <p>EBSi 「[50일 수학] 수학(상)·(하) (2022 개정)」 80강 목록에 EBSi 공식 유튜브 채널의 정승제 선생님 클립을 강의별로 붙였습니다.</p>
+    <div class="tally">
+      <span>수강 <b id="t-done">0</b> / 80강</span>
+      <span>유튜브 클립 <b id="t-clips">0</b>개</span>
+      <span>클립이 있는 강 <b id="t-cov">0</b> / 80</span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="t-bar"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note">
+    <strong>먼저 알아둘 점</strong>
+    <ul>
+      <li>45분짜리 전체 강의는 유튜브에 없습니다. 전체 강의는 <a href="https://www.ebsi.co.kr/" target="_blank" rel="noopener">EBSi(ebsi.co.kr)</a>에서 무료로 들을 수 있습니다.</li>
+      <li>유튜브에 있는 것은 EBSi 공식 채널이 올린 8~30분 길이의 「#정승제의50일수학」 클립입니다. 강의 일부를 잘라낸 영상이라 예습·복습용으로 좋습니다.</li>
+      <li>클립은 영상 제목을 보고 강의에 맞춘 것입니다. 범위가 강의와 정확히 같지 않을 수 있습니다.</li>
+      <li>맞는 클립이 없는 강에는 유튜브 검색 링크를 넣었습니다. 체크 표시는 이 브라우저에만 저장됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="tools">
+    <button type="button" id="f-all" aria-pressed="true">전체 80강</button>
+    <button type="button" id="f-clip" aria-pressed="false">클립 있는 강만</button>
+    <button type="button" id="f-todo" aria-pressed="false">안 들은 강만</button>
+    <button type="button" id="f-reset" class="reset">체크 모두 지우기</button>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>① 수학(상) · 46강</h2><span id="h-sang"></span></div>
+    <ol class="list" id="l-sang"></ol>
+  </section>
+  <section>
+    <div class="sec-head"><h2>② 수학(하) · 34강</h2><span id="h-ha"></span></div>
+    <ol class="list" id="l-ha"></ol>
+  </section>
+  <section>
+    <div class="sec-head"><h2>목록에 없는 주제의 클립</h2></div>
+    <ol class="list" id="l-extra"></ol>
+  </section>
+
+  <footer>클립 출처: 유튜브 EBSi 채널 (2026년 12월 9일 확인). 강의 목록: EBSi 강좌 페이지 기준.</footer>
+</main>
+
+<script>
+// [강 번호, 제목, 시간, [[영상ID, 클립 설명, 초], ...], 비고]
+const SANG = [
+["01","분모가 같은 분수의 덧셈과 뺄셈, 약수의 뜻","45:28",[["k8VnUHUMNSk","분수를 가장 쉽게 한 번에 이해하는 법",834],["n39CKcaDvQs","‘12의 약수를 구하시오’ 약수 개념 정리",1628]]],
+["02","약수의 개수와 약수의 총합, 배수의 뜻","41:25",[]],
+["03","최대공약수와 최소공배수","44:03",[["ADBtgOxs8e8","공약수와 공배수",609],["LWa3JRiASFM","최대공약수와 최소공배수 완벽 정리",1053],["r3rcHOGVe_E","최대공약수 vs 최소공배수 끝내기",889]]],
+["04","통분과 약분, 역수의 뜻","45:35",[]],
+["05","소수의 덧셈, 뺄셈, 곱셈, 나눗셈(1)","43:58",[["PNb7prOGowE","소수의 사칙연산 한 방에 끝내기",1150]]],
+["06","소수의 덧셈, 뺄셈, 곱셈, 나눗셈(2)","50:27",[]],
+["07","최대공약수와 최소공배수","53:52",[],"EBSi에 03강과 같은 제목으로 올라가 있습니다."],
+["08","양수와 음수","45:27",[["Uzu68a5NBo4","생선님이 알려주는 ‘수의 개념’",600],["HJUUcTyWXKw","양수 vs 음수 개념 끝내기 (ft. 수의 체계)",951],["pB-6MXUb8RU","절댓값 완벽하게 이해되는 영상",905]]],
+["09","정수와 유리수의 덧셈","39:23",[["wVayYzfT0Fo","정수와 유리수의 사칙연산",787]]],
+["10","정수와 유리수의 곱셈","40:46",[["1pgzak71gcs","정수와 유리수 사칙연산과 혼합계산",764]]],
+["11","유한소수, 무한소수, 순환소수","45:48",[["n-dmilxPb8M","수의 체계 완벽 정리",1224]]],
+["12","제곱근의 뜻(1)","44:48",[["gWuykLl6auk","도대체 루트가 뭐냐? 제곱근 정복",1197]]],
+["13","제곱근의 뜻(2)","44:49",[["5shf9ab9nGE","‘제곱근’ 완벽 요약",1303]]],
+["14","실수의 대소관계, 제곱근의 곱셈과 나눗셈","47:09",[]],
+["15","분모의 유리화, 제곱근의 덧셈과 뺄셈","43:41",[]],
+["16","복소수의 뜻, 복소수의 사칙연산","43:47",[["hch54eTQAh8","허수 i 명강의",1391],["m3kiE9eD6go","허수 i와 복소수를 알아야 하는 이유",996],["lWpV1sOlBSM","모든 복소수는 a+bi의 형태로",1239],["LaBKMhhiLWE","복소수를 가장 빨리 이해하는 지름길",814]]],
+["17","켤레복소수","43:18",[["sC6OXN-yyL8","켤레복소수의 성질 끝내기",1216]]],
+["18","다항식의 뜻, 분배법칙","45:35",[["AbOSkFWlZrM","문자의 사용과 식의 계산",1020],["H6treQu1_uY","‘다항식과 일차식’은 식은 죽 먹기",905]]],
+["19","동류항, 지수법칙","51:19",[["I1xUUV3lVAQ","‘지수법칙’을 이해하는 법칙",507],["6SsVuhZpaQk","지수법칙 완벽 정리",1894]]],
+["20","단항식의 곱셈과 나눗셈","43:21",[["8kHMKr9nLRI","단항식의 곱셈과 나눗셈 정리",1403]]],
+["21","일차식의 곱셈과 나눗셈","48:29",[["R3czqvwCvaw","일차식의 곱셈과 나눗셈",1546]]],
+["22","곱셈공식(1) - 중학과정","45:01",[["J6Om417WyTA","‘곱셈공식’ 절대 안 까먹는 방법",771],["vrt6oCreY7M","정승제의 ‘곱셈공식’",1438]]],
+["23","곱셈공식(2) - 고등과정","44:46",[["DqJNL9IyV7M","곱셈공식 개념 완성",831]]],
+["24","식 변형 공식 4가지","44:49",[["Ccr9KlYHjR8","곱셈공식의 변형",1023]]],
+["25","인수분해(1) - 완전제곱식","48:12",[["ezafeIFtpLQ","환자를 살린다는 마음으로 설명하는 ‘인수분해’",766],["4PR6bPQu3Ek","완전제곱식을 인수분해하는 방법",1387]]],
+["26","인수분해(2) - 합과 차, 합과 곱","46:40",[["GCXqyEyards","기초 개념을 끌어올려 줄 인수분해",809]]],
+["27","인수분해(3) - 공식으로 인수분해","46:12",[["FoJcTLfhSUQ","인수분해 총정리",1031]]],
+["28","인수분해(4) - 복이차식의 인수분해","45:41",[]],
+["29","인수분해(5) - 여러 문자로 이루어진 식의 인수분해","44:50",[]],
+["30","인수분해(6) - 항등식과 미정계수법","43:28",[["Cv_iLGIvTsQ","너무 중요한 항등식 완벽 정리",964]]],
+["31","인수분해(7) - 나머지 정리, 조립제법","45:39",[["Ybly4nNFJk8","항등식 활용 & 나머지정리",934]]],
+["32","인수분해(8) - 인수정리, 고차식의 인수분해(1)","43:04",[["2FK8cyjXvKU","인수정리와 조립제법",874],["Nwhk88v8wFE","고차식의 인수분해 눈높이 수업",1302]]],
+["32-1","인수분해(9) - 인수정리, 고차식의 인수분해(2)","25:36",[]],
+["33","등식의 성질","25:28",[]],
+["34","일차방정식의 풀이","47:03",[["r-bIFWGmf9k","방정식 개념 종결, 일차방정식 풀이",770],["s14vnyFffCA","일차방정식 우아하게 푸는 방법",839]]],
+["35","연립방정식의 풀이","44:14",[["7A6yQLojkGE","‘연립방정식’ 완벽 요약",852],["VrZnF99Np2w","대입법과 가감법",952]]],
+["36","연립방정식의 활용","44:21",[]],
+["37","이차방정식의 풀이","44:44",[["ULlvimOimU4","가슴에 와닿는 이차방정식 수업",1142]]],
+["38","이차방정식의 근의 공식, 판별식","45:18",[["C6buQsgsDhY","이차방정식 근의 공식",625]]],
+["39","근과 계수와의 관계","43:56",[]],
+["40","실근의 부호, 고차방정식, 연립방정식","45:35",[["LD_r_l0_OTs","‘고차방정식’ 10분 완성",599]]],
+["41","일차부등식의 풀이","54:57",[]],
+["42","연립부등식, 절댓값 부등식","46:18",[]],
+["43","연립부등식의 활용","48:11",[]],
+["44","이차부등식의 풀이","45:00",[]],
+["45","절대 부등식","42:13",[]]
+];
+const HA = [
+["01","함수의 뜻","43:09",[["TPeihihmJ9Y","‘함수의 그래프’ 10분 요약",657]]],
+["02","일차함수의 그래프(1)","41:29",[["BD7zo_ZFtkE","‘다항함수’의 기본 개념, 일차함수 끝내기",518],["aJ0RXUJh_-8","일차함수의 필수 조건 ‘기울기’",1380]]],
+["03","일차함수의 그래프(2)","46:41",[["5Yo8mkqnk_w","일차함수 & 일차방정식 10분 만에 끝내기",672]]],
+["04","일차함수의 그래프(3), 이차함수의 기본형","45:04",[["rwgAlUJqo6A","이차함수 태초의 상태",834]]],
+["05","이차함수의 표준형","43:53",[["A6MDR3vNHpo","이차함수의 필수조건 ‘평행이동’",957],["yhLYkDcYIpQ","이차함수 그래프, 꼭짓점 구하는 방법",866]]],
+["06","이차함수의 최대최소","43:29",[]],
+["07","이차함수와 이차방정식의 관계","44:51",[]],
+["08","함수의 뜻과 그래프","46:43",[["TI75fW6w71k","함수가 되려면 필요한 두 가지 조건",671]]],
+["09","합성함수의 뜻","46:14",[["jtPiuWPf0Cg","생선님의 합성함수",1429]]],
+["10","역함수의 뜻","43:26",[["S8ZDUcexPlI","‘역함수’란 무엇인가",597]]],
+["11","역함수의 여러 가지 성질","47:28",[]],
+["12","분수함수의 그래프","46:22",[]],
+["13","무리함수의 그래프(1)","48:33",[]],
+["14","무리함수의 그래프(2)","41:50",[]],
+["15","여러 가지 삼각형","49:39",[["i9f1jN6aRIk","삼각형의 내각과 외각",772]]],
+["16","다각형과 정다각형","46:35",[]],
+["17","삼각형의 합동 조건, 여러 가지 사각형","43:15",[["LZTVYHUIwP4","‘평행사변형’ 완벽 정리",850]]],
+["18","삼각형, 사각형의 넓이 공식","45:44",[]],
+["19","원과 부채꼴","45:32",[["VZqW8rpP2mc","‘원과 부채꼴’ 10분 요약",732]]],
+["20","다면체, 각기둥, 각뿔, 각뿔대","45:15",[]],
+["21","원기둥, 원뿔, 원뿔대, 구","44:39",[]],
+["22","이등변삼각형의 성질, 직각삼각형의 합동 조건","45:47",[]],
+["23","삼각형의 외심, 내심, 여러 가지 사각형의 성질","48:44",[["heUtEqpeQv8","삼각형의 외심과 내심 총정리",1410]]],
+["24","삼각형의 닮음조건","46:59",[]],
+["25","삼각형과 평행선, 중점 연결 정리, 무게중심","45:21",[["N5hFCBekUlk","삼각형과 평행선 완벽정리",992]]],
+["26","피타고라스의 정리(1)","48:04",[["6JgRGuT4ItE","‘피타고라스 정리’ 10분 완벽 정리",669]]],
+["27","피타고라스의 정리(2)","50:41",[]],
+["28","삼각비의 뜻","45:57",[["4-76jesTq2I","‘삼각비’ 10분 완벽 요약",603]]],
+["29","원과 접선의 성질","44:33",[["KXWmnkzVGY8","원의 성질, 내접원과 외접원",1250]]],
+["30","원주각과 중심각의 관계","43:35",[]],
+["31","두 점 사이의 거리, 내분점","44:32",[["_K4YH6c0GRk","두 점 사이의 거리 완벽 정리",1072]]],
+["32","직선의 방정식","50:14",[["FGeR51VYfdY","두 직선이 수직일 조건",749]]],
+["33","원의 방정식","50:02",[["2kcycGNYWls","‘원의 방정식’ 10분 정리",691]]],
+["34","원과 접선, 평행이동과 대칭이동","60:28",[["gj_akY8Vgh4","평행이동 완벽 요약",1158]]]
+];
+const EXTRA = [
+["Mp1Xy92GV5c","‘부등식의 영역’ 15분 정리",990],
+["70gSnROahuU","미국 시험에 출제된 논란의 수학 문제 풀이",826]
+];
+
+const KEY = "math50-done";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const clipLink = c => `<a class="clip" href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><span class="shot"><img src="thumbs/${c[0]}.jpg" alt="" loading="lazy" width="320" height="180"><small>${mmss(c[2])}</small></span><span>${esc(c[1])}</span></a>`;
+
+function build(listId, data, prefix, label) {
+  const ol = document.getElementById(listId);
+  ol.innerHTML = data.map(([no, title, len, clips, flag]) => {
+    const id = prefix + no;
+    const q = encodeURIComponent("정승제 50일 수학 " + title.replace(/\(\d\)|인수분해\(\d\) - /g, ""));
+    const links = clips.length
+      ? clips.map(clipLink).join("")
+      : `<a class="search" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">유튜브에서 검색<small>맞는 클립 없음</small></a>`;
+    return `<li class="row${done[id] ? " done" : ""}" data-id="${id}" data-clips="${clips.length}">
+      <input type="checkbox" id="c-${id}" ${done[id] ? "checked" : ""} aria-label="${label} ${no}강 수강 완료">
+      <span class="no">${no}강</span>
+      <div class="body"><label class="title" for="c-${id}">${esc(title)}</label>${flag ? `<span class="flag">${esc(flag)}</span>` : ""}<div class="clips">${links}</div></div>
+      <span class="len">${len}</span></li>`;
+  }).join("");
+}
+build("l-sang", SANG, "s", "수학(상)");
+build("l-ha", HA, "h", "수학(하)");
+document.getElementById("l-extra").innerHTML = EXTRA.map(c =>
+  `<li class="row" style="grid-template-columns:minmax(0,1fr)"><div class="body"><div class="clips">${clipLink(c)}</div></div></li>`).join("");
+
+const rows = [...document.querySelectorAll(".row[data-id]")];
+let filter = "all";
+function refresh() {
+  const n = rows.filter(r => done[r.dataset.id]).length;
+  const count = (d, p) => d.filter(x => done[p + x[0]]).length;
+  const cov = d => d.filter(x => x[3].length).length;
+  const nclips = d => d.reduce((a, x) => a + x[3].length, 0);
+  document.getElementById("t-done").textContent = n;
+  document.getElementById("t-clips").textContent = nclips(SANG) + nclips(HA) + EXTRA.length;
+  document.getElementById("t-cov").textContent = cov(SANG) + cov(HA);
+  document.getElementById("t-bar").style.width = (n / rows.length * 100) + "%";
+  document.getElementById("h-sang").textContent = `수강 ${count(SANG, "s")}/${SANG.length} · 클립 있는 강 ${cov(SANG)}`;
+  document.getElementById("h-ha").textContent = `수강 ${count(HA, "h")}/${HA.length} · 클립 있는 강 ${cov(HA)}`;
+  rows.forEach(r => {
+    r.classList.toggle("done", !!done[r.dataset.id]);
+    r.hidden = (filter === "clip" && r.dataset.clips === "0") || (filter === "todo" && !!done[r.dataset.id]);
+  });
+}
+document.addEventListener("change", e => {
+  const r = e.target.closest(".row[data-id]");
+  if (!r) return;
+  if (e.target.checked) done[r.dataset.id] = 1; else delete done[r.dataset.id];
+  save(); refresh();
+});
+const fbtn = { all: "f-all", clip: "f-clip", todo: "f-todo" };
+Object.entries(fbtn).forEach(([k, id]) => document.getElementById(id).addEventListener("click", () => {
+  filter = k;
+  Object.entries(fbtn).forEach(([k2, id2]) => document.getElementById(id2).setAttribute("aria-pressed", String(k2 === k)));
+  refresh();
+}));
+const resetBtn = document.getElementById("f-reset");
+let armed = false;
+resetBtn.addEventListener("click", () => {
+  if (!armed) { armed = true; resetBtn.textContent = "한 번 더 누르면 지워집니다"; setTimeout(() => { armed = false; resetBtn.textContent = "체크 모두 지우기"; }, 3000); return; }
+  armed = false; resetBtn.textContent = "체크 모두 지우기";
+  done = {}; save();
+  document.querySelectorAll(".row input").forEach(i => { i.checked = false; });
+  refresh();
+});
+refresh();
+</script>
