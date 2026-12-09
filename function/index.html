@@ -2,171 +2,338 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>함수 3회독</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>함수선 · 함수 3회독</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@400;500;700;800&display=swap">
 <style>
-/* 레이아웃: 칠판색 머리띠 → 공부 방법 → 단원 지도 → 회독 탭 → 단원별 영상 카드. 50일 수학 진도표와 같은 색과 글꼴을 쓴다. */
 :root {
-  --bg: #f6f7f3; --surface: #ffffff; --fg: #1b2420; --muted: #5d6b64; --line: #dfe4dc;
-  --board: #234a3c; --board-fg: #f1f5ee; --board-muted: #b5cabd;
-  --accent: #1f6f54; --accent-soft: #e3f0e8; --clip: #b3261e; --clip-soft: #fbecea; --done: #8a968f;
-  --font-text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #14181e; --ink-2: #4b5462; --rule: #d8dde4; --track: #e2e6ec;
+  --l1: #11803f; --l2: #c2410c; --l3: #1d4ed8; --l4: #7c3aed; --l5: #8b5a2b; --lx: #14181e; --on-lc: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 24, 30, .06), 0 8px 24px -12px rgba(20, 24, 30, .18);
+  --f-sign: "Do Hyeon", "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-text: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --r: 18px;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121815; --surface: #1a221e; --fg: #e6ece7; --muted: #9aa8a0; --line: #2b3630;
-    --board: #1d3b30; --board-fg: #eef3ec; --board-muted: #a5bbae;
-    --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220; --done: #6f7c75; color-scheme: dark;
+    --bg: #0f1318; --surface: #171c23; --ink: #eef1f5; --ink-2: #a9b2be; --rule: #2a313b; --track: #2a313b;
+    --l1: #4fcf86; --l2: #ff9a5c; --l3: #84a9ff; --l4: #bd9bff; --l5: #dcaa72; --lx: #eef1f5; --on-lc: #0f1318;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -14px rgba(0, 0, 0, .7);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121815; --surface: #1a221e; --fg: #e6ece7; --muted: #9aa8a0; --line: #2b3630;
-  --board: #1d3b30; --board-fg: #eef3ec; --board-muted: #a5bbae;
-  --accent: #6fcaa4; --accent-soft: #1f3229; --clip: #ff9a8f; --clip-soft: #3a2220; --done: #6f7c75; color-scheme: dark;
+  --bg: #0f1318; --surface: #171c23; --ink: #eef1f5; --ink-2: #a9b2be; --rule: #2a313b; --track: #2a313b;
+  --l1: #4fcf86; --l2: #ff9a5c; --l3: #84a9ff; --l4: #bd9bff; --l5: #dcaa72; --lx: #eef1f5; --on-lc: #0f1318;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -14px rgba(0, 0, 0, .7);
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-img { max-width: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: 15px; line-height: 1.55; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 900px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+html { scrollbar-color: var(--rule) transparent; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; --lc: var(--l1); }
+::selection { background: color-mix(in srgb, var(--lc) 28%, transparent); }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lc); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.ico { width: 1.1em; height: 1.1em; flex: none; }
+.num { font-variant-numeric: tabular-nums; }
 
-.board { background: var(--board); color: var(--board-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 1.6rem; }
-.crumb { font-size: .85rem; color: var(--board-muted); text-decoration: none; }
-.crumb:hover { text-decoration: underline; }
-.board h1 { font-size: 1.9rem; line-height: 1.2; margin: .9rem 0 .4rem; font-weight: 700; text-wrap: balance; }
-.board p { margin: 0; color: var(--board-muted); max-width: 62ch; }
-.rounds-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin-top: 1.2rem; }
-.rounds-mini div { display: flex; flex-direction: column; gap: .3rem; font-size: .82rem; color: var(--board-muted); }
-.rounds-mini b { color: var(--board-fg); font-weight: 600; font-size: .9rem; }
-.rounds-mini .bar { height: 5px; background: rgba(255,255,255,.16); border-radius: 3px; overflow: hidden; }
-.rounds-mini .bar i { display: block; height: 100%; width: 0; background: var(--board-fg); }
-.rounds-mini span { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+/* 위쪽 노선 막대 */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--rule); }
+.bar-in { display: flex; align-items: center; gap: 18px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.brand svg { width: 38px; height: 22px; }
+.brand b { font-family: var(--f-sign); font-weight: 400; font-size: 1.7rem; letter-spacing: -.01em; line-height: 1; }
+.lines { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding-block: 10px; scroll-snap-type: x proximity; }
+.lines.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.lines > * { scroll-snap-align: start; }
+.lines::-webkit-scrollbar { display: none; }
+.tab { display: flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1.5px solid transparent; background: transparent; cursor: pointer; white-space: nowrap; transition: background-color .2s, border-color .2s; }
+.tab:hover { background: color-mix(in srgb, var(--lc) 9%, transparent); }
+.tab[aria-selected="true"] { background: var(--lc); color: var(--on-lc); }
+.tab .ln { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--lc); color: var(--on-lc); font-family: var(--f-sign); font-size: 1.05rem; line-height: 1; }
+.tab[aria-selected="true"] .ln { background: var(--on-lc); color: var(--lc); }
+.tab .lt { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.tab .lt b { font-weight: 700; font-size: .95rem; }
+.tab .lt small { font-size: .74rem; opacity: .8; font-weight: 500; }
+.tab .sep { width: 1px; height: 28px; background: var(--rule); margin: 0 4px; }
+.home { flex: none; font-size: .88rem; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--rule); }
+.home:hover { border-color: var(--ink); }
+.home .short { display: none; }
+.xm { width: 24px; height: 16px; flex: none; }
 
-main { padding-block: 1.4rem 3rem; display: flex; flex-direction: column; gap: 1.6rem; }
-h2 { font-size: 1.2rem; margin: 0; font-weight: 700; text-wrap: balance; }
-.lead { margin: 0; color: var(--muted); max-width: 65ch; }
+/* 다음 역 안내판 */
+.board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; padding-block: 36px 8px; align-items: start; }
+.next h1 { font-family: var(--f-sign); font-weight: 400; font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1.08; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+.next h1 em { font-style: normal; color: var(--lc); }
+.next .sub { margin: 10px 0 22px; color: var(--ink-2); font-size: 1.02rem; }
+.next .sub .eq { color: var(--ink); font-weight: 700; }
+.ticket { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); align-items: center; }
+.ticket .thumb { border-radius: 12px; }
+.ticket h2 { margin: 0 0 6px; font-size: 1.32rem; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.ticket .src { margin: 0 0 18px; color: var(--ink-2); font-size: .92rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.go { display: inline-flex; align-items: center; gap: 8px; background: var(--lc); color: var(--on-lc); text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 999px; font-size: 1rem; box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--lc) 80%, transparent); transition: transform .15s ease-out, box-shadow .15s; }
+.go:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--lc) 90%, transparent); }
+.done-all { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.done-all p { margin: 0; color: var(--ink-2); }
 
-.method { display: flex; flex-direction: column; gap: .8rem; }
-.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
-.rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .75rem .85rem; display: flex; flex-direction: column; gap: .25rem; }
-.rules b { font-weight: 600; }
-.rules span { color: var(--muted); font-size: .9rem; }
+.today { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 22px 22px 18px; }
+.today h2 { font-family: var(--f-sign); font-weight: 400; font-size: 1.6rem; margin: 0 0 14px; line-height: 1.1; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; position: relative; padding-bottom: 16px; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 0; width: 4px; border-radius: 2px; background: color-mix(in srgb, var(--lc) 30%, var(--track)); }
+.steps .dot { width: 30px; height: 30px; border-radius: 50%; border: 4px solid var(--lc); background: var(--surface); display: grid; place-items: center; font-family: var(--f-sign); font-size: .95rem; color: var(--lc); }
+.steps b { display: block; font-size: 1rem; }
+.steps span { color: var(--ink-2); font-size: .9rem; line-height: 1.5; }
+.prog { display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dashed var(--rule); }
+.prog p { margin: 0; font-weight: 800; }
+.prog p b { color: var(--lc); font-size: 1.5rem; }
+.prog p span { color: var(--ink-2); font-weight: 500; font-size: .9rem; }
+.pbar { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--lc) 20%, var(--track)); overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--lc); border-radius: 5px; }
+.lsum { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.board.unitv { grid-template-columns: 1fr; gap: 18px; }
+.board.unitv .next .sub { max-width: 70ch; margin-bottom: 0; }
+.board.unitv .lsum { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 18px; }
+.lsum button { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; background: none; border: 0; padding: 4px 2px; cursor: pointer; text-align: left; border-radius: 10px; }
+.lsum .ln { width: 28px; height: 28px; border-radius: 50%; background: var(--lc); color: var(--on-lc); display: grid; place-items: center; font-family: var(--f-sign); }
+.lsum b { font-weight: 800; }
+.lsum b small { font-weight: 500; color: var(--ink-2); margin-left: 6px; }
+.board.unitv .lsum b small { display: none; }
+.lsum b { white-space: nowrap; }
+.lsum .num { font-weight: 800; font-size: .9rem; }
+.lsum .pbar { grid-column: 2 / -1; height: 6px; }
+.lsum button:hover b { text-decoration: underline; }
+.today .tip { margin: 2px 0 0; padding-top: 12px; border-top: 1px dashed var(--rule); font-size: .86rem; color: var(--ink-2); }
 
-.units { display: flex; flex-direction: column; gap: .7rem; }
-.unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .5rem; }
-.unit-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; display: flex; flex-direction: column; gap: .2rem; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-.unit-card:hover { border-color: var(--accent); }
-.unit-card .g { font-size: .75rem; color: var(--accent); font-weight: 600; letter-spacing: .02em; }
-.unit-card .n { font-weight: 600; }
-.unit-card .eq { font-family: var(--font-data); font-size: .8rem; color: var(--muted); }
+/* 노선도 */
+.route { padding-block: 34px 10px; }
+.route-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 18px; }
+.route-h h2 { font-family: var(--f-sign); font-weight: 400; font-size: 1.75rem; margin: 0; line-height: 1.1; }
+.route-h p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.route-h .count { margin-left: auto; font-weight: 800; font-size: 1rem; }
+.route-h .count b { color: var(--lc); font-size: 1.25rem; }
+.why { margin: -6px 0 18px; max-width: 70ch; color: var(--ink-2); }
+.map { list-style: none; margin: 0; padding: 22px 8px 6px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
+.st { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.st::before { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 10px; background: color-mix(in srgb, var(--lc) 22%, var(--track)); z-index: 0; }
+.st:last-child::before { display: none; }
+.st.full::before { background: var(--lc); }
+.st:first-child::after { content: ""; position: absolute; top: 15px; left: 0; width: 50%; height: 10px; background: var(--lc); border-radius: 5px 0 0 5px; z-index: 0; }
+.st button { position: relative; z-index: 1; background: none; border: 0; padding: 0 4px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; border-radius: 12px; }
+.st .o { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 6px solid var(--lc); display: grid; place-items: center; transition: transform .25s cubic-bezier(.2, .9, .3, 1.4), background-color .35s ease-out; }
+.st .o svg { width: 18px; height: 18px; opacity: 0; color: var(--on-lc); transition: opacity .2s; }
+.st.full .o { background: var(--lc); }
+.st.full .o svg { opacity: 1; }
+.st.here .o { transform: scale(1.22); box-shadow: 0 0 0 6px color-mix(in srgb, var(--lc) 20%, transparent); }
+.st.pop .o { animation: pop .6s cubic-bezier(.2, .9, .3, 1.4); }
+@keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.st .meta { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.st .nm { font-family: var(--f-sign); font-size: 1.12rem; line-height: 1.15; word-break: keep-all; }
+.st .gr { font-size: .74rem; color: var(--ink-2); font-weight: 500; }
+.st .pc { font-size: .78rem; font-weight: 800; color: var(--ink-2); }
+.st.here .pc { color: var(--lc); }
+.st .here-tag { position: absolute; top: -22px; font-size: .72rem; font-weight: 800; color: var(--lc); white-space: nowrap; }
+.st button:hover .nm { text-decoration: underline; text-underline-offset: .2em; }
+.map.multi .st::before, .map.multi .st:first-child::after { height: 15px; top: 13px; background: linear-gradient(180deg, var(--l1) 0 20%, var(--l2) 20% 40%, var(--l3) 40% 60%, var(--l4) 60% 80%, var(--l5) 80% 100%); }
+.map.multi .st .o { border-color: var(--lx); border-width: 5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 4px 0; color: var(--ink-2); font-size: .86rem; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 14px; border-radius: 50%; border: 3.5px solid var(--lc); background: var(--surface); }
+.legend i.f { background: var(--lc); }
 
-.tabs { display: flex; flex-wrap: wrap; gap: .4rem; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: .6rem; border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.tabs button { font: inherit; font-size: .88rem; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.tabs .sep { flex-basis: 100%; height: 0; }
-@media (min-width: 700px) { .tabs .sep { flex-basis: auto; width: 1px; height: auto; background: var(--line); margin: 0 .2rem; } }
+/* 어디서 탈까요 */
+.diag { margin-top: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
+.diag summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 16px 20px; font-weight: 800; }
+.diag summary::-webkit-details-marker { display: none; }
+.diag summary svg { width: 18px; height: 18px; transition: transform .2s; color: var(--ink-2); }
+.diag[open] summary svg { transform: rotate(90deg); }
+.diag summary span { font-weight: 500; color: var(--ink-2); font-size: .9rem; }
+.diag-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+.diag-body p { margin: 0; color: var(--ink-2); max-width: 70ch; font-size: .95rem; }
+.qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.qs label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--rule); cursor: pointer; font-size: .93rem; line-height: 1.5; transition: border-color .15s, background-color .15s; }
+.qs label:hover { border-color: var(--ink-2); }
+.qs input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--lc); }
+.qs label:has(input:checked) { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 8%, var(--surface)); }
+.qs .chip { display: inline-block; font-family: var(--f-sign); font-size: .88rem; line-height: 1.4; color: var(--lc); border: 1.5px solid currentColor; border-radius: 999px; padding: 0 8px; margin-right: 6px; }
+.board-out { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--lc) 10%, var(--surface)); }
+.board-out b { font-family: var(--f-sign); font-weight: 400; font-size: 1.3rem; }
+.ghost { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--lc); color: var(--ink); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: .9rem; cursor: pointer; text-decoration: none; }
+.ghost:hover { background: color-mix(in srgb, var(--lc) 10%, var(--surface)); }
 
-.round-head { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 0 .4rem; }
-.round-head .meta { font-family: var(--font-data); font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.round-head p { margin: 0; max-width: 65ch; }
+/* 역 블록 */
+.stops { padding-block: 26px 10px; display: flex; flex-direction: column; gap: 22px; padding-left: calc(max(20px, env(safe-area-inset-left, 0px)) + 62px); }
+.stop { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 24px; scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 18px; }
+.stop::before { content: ""; position: absolute; left: -41px; top: 70px; bottom: -48px; width: 10px; border-radius: 5px; background: color-mix(in srgb, var(--lc) 22%, var(--track)); }
+.stop.full::before { background: var(--lc); }
+.stop:last-child::before { display: none; }
+.stops.multi .stop::before { width: 15px; left: -43px; background: linear-gradient(90deg, var(--l1) 0 20%, var(--l2) 20% 40%, var(--l3) 40% 60%, var(--l4) 60% 80%, var(--l5) 80% 100%); }
+.stop-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.sign { border: 1.5px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--surface); max-width: 620px; }
+.sign-top { padding: 12px 16px 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.sign-top p { margin: 0; color: var(--ink-2); font-size: .9rem; }
+.sign-top .eq { color: var(--ink); font-weight: 700; }
+.sign-band { display: flex; justify-content: space-between; gap: 12px; background: var(--lc); color: var(--on-lc); font-size: .8rem; font-weight: 700; padding: 5px 16px; }
+.sign-band .dots { display: inline-flex; gap: 5px; align-items: center; }
+.sign-band .dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--on-lc); }
+.stop-o { position: absolute; left: -59px; top: 24px; z-index: 1; width: 46px; height: 46px; border-radius: 50%; border: 7px solid var(--lc); background: var(--surface); display: grid; place-items: center; }
+.stop-o svg { width: 20px; height: 20px; color: var(--on-lc); opacity: 0; }
+.stop.full .stop-o { background: var(--lc); }
+.stop.full .stop-o svg { opacity: 1; }
+.stop.here .stop-o { box-shadow: 0 0 0 7px color-mix(in srgb, var(--lc) 20%, transparent); }
+.stop-h h2 { font-family: var(--f-sign); font-weight: 400; font-size: 1.9rem; margin: 0; line-height: 1.12; word-break: keep-all; }
+.stop-r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.stop-r .pc { font-weight: 800; white-space: nowrap; }
+.stop-r .pc b { color: var(--lc); }
+.xfer { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: .88rem; cursor: pointer; white-space: nowrap; }
+.xfer:hover { border-color: var(--ink); }
 
-.ublock { display: flex; flex-direction: column; gap: .6rem; padding-block: 1rem; border-top: 2px solid var(--fg); scroll-margin-top: 4rem; }
-.ublock + .ublock { margin-top: .4rem; }
-.uhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
-.uhead h3 { margin: 0; font-size: 1.05rem; }
-.uhead .g { font-size: .78rem; font-weight: 600; color: var(--accent); }
-.uhead .t { font-family: var(--font-data); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
-.subhead { font-size: .85rem; font-weight: 600; color: var(--muted); margin: .2rem 0 0; }
-.note { font-size: .85rem; color: var(--muted); margin: 0; max-width: 65ch; }
 
-.vids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; }
-.vid { display: flex; flex-direction: column; gap: .35rem; min-width: 0; position: relative; }
-.vid a { text-decoration: none; display: flex; flex-direction: column; gap: .35rem; }
-.shot { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--clip-soft); border: 1px solid var(--line); }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.shot small { position: absolute; right: 4px; bottom: 4px; background: #111a16; color: #f1f5ee; font-family: var(--font-data); font-size: .72rem; padding: 0 .3rem; border-radius: 3px; }
-.shot .badge { position: absolute; left: 4px; top: 4px; background: #2f5aa8; color: #ffffff; font-size: .68rem; font-weight: 600; letter-spacing: .04em; padding: 0 .35rem; border-radius: 3px; }
-.vsrc { font-size: .75rem; color: var(--muted); }
-.diag { display: flex; flex-direction: column; gap: .6rem; }
-.diag ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .4rem; }
-.diag label { display: flex; gap: .55rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; cursor: pointer; font-size: .9rem; }
-.diag label input { margin-top: .2rem; width: 1.05rem; height: 1.05rem; accent-color: var(--accent); flex: none; }
-.diag label .g { display: block; font-size: .74rem; font-weight: 600; color: var(--accent); }
-.diag-out { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; background: var(--accent-soft); border-radius: 8px; padding: .65rem .85rem; font-size: .92rem; }
-.diag-out button { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; font-weight: 600; }
-.vtitle { font-size: .88rem; line-height: 1.35; }
-.vid a:hover .vtitle { text-decoration: underline; }
-.vrow { display: flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--muted); }
-.vrow input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.vid.done .vtitle { color: var(--done); text-decoration: line-through; }
-.vid.done .shot { opacity: .55; }
-.clips .vids { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
-.clips .vtitle { font-size: .82rem; }
+.lecs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
+.lec { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lec > a { text-decoration: none; display: flex; flex-direction: column; gap: 8px; border-radius: 14px; }
+.thumb { display: block; position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 12px; overflow: hidden; background: var(--track); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease-out, filter .3s; }
+.lec > a:hover .thumb img { transform: scale(1.04); }
+.thumb .dur { position: absolute; right: 7px; bottom: 7px; background: rgba(12, 15, 20, .82); color: #fff; font-size: .74rem; font-weight: 700; padding: 1px 7px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.thumb .ebs { position: absolute; left: 7px; top: 7px; background: #2f5aa8; color: #fff; font-size: .7rem; font-weight: 800; padding: 1px 7px; border-radius: 6px; letter-spacing: .04em; }
+.thumb .ok { position: absolute; left: 6px; bottom: 2px; width: 64px; height: 52px; opacity: 0; transform: scale(.6) rotate(-8deg); transform-origin: 20% 80%; transition: opacity .2s, transform .35s cubic-bezier(.2, .9, .3, 1.4); }
+.thumb .ok .under { stroke: #ffffff; stroke-width: 13; }
+.thumb .ok .pen { stroke: var(--lc); stroke-width: 7; }
+.lec.done .thumb .ok { opacity: 1; transform: none; }
+.lec.done .thumb img { filter: grayscale(.35) brightness(.96); }
+.thumb .nxb { position: absolute; right: 7px; top: 7px; background: var(--lc); color: var(--on-lc); font-size: .74rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .35); }
+.lec.next .thumb { outline: 4px solid var(--lc); outline-offset: 3px; }
+.lec .t { font-weight: 700; font-size: .95rem; line-height: 1.42; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lec > a:hover .t { text-decoration: underline; }
+.lec .s { font-size: .78rem; color: var(--ink-2); margin-top: -4px; }
+.got { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1.5px solid var(--rule); cursor: pointer; font-size: .84rem; font-weight: 700; user-select: none; transition: background-color .2s, border-color .2s, color .2s; }
+.got input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.got .bx { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink-2); display: grid; place-items: center; }
+.got .bx svg { width: 13px; height: 13px; opacity: 0; color: var(--on-lc); }
+.got:hover { border-color: var(--lc); }
+.got:has(input:checked) { background: var(--lc); border-color: var(--lc); color: var(--on-lc); }
+.got:has(input:checked) .bx { border-color: var(--on-lc); background: var(--on-lc); }
+.got:has(input:checked) .bx svg { opacity: 1; color: var(--lc); }
+.got:has(input:focus-visible) { outline: 3px solid var(--lc); outline-offset: 3px; }
 
-.checks { background: var(--accent-soft); border-radius: 8px; padding: .7rem .85rem; display: flex; flex-direction: column; gap: .3rem; }
-.checks b { font-size: .85rem; color: var(--accent); }
-.checks ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .15rem; font-size: .88rem; }
-.pre { font-size: .85rem; color: var(--muted); }
-.pre a { color: var(--accent); }
+.ann { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--lc) 8%, var(--surface)); font-size: .92rem; line-height: 1.55; }
+.ann svg { width: 20px; height: 20px; flex: none; color: var(--lc); margin-top: 1px; }
+.more h3 { font-size: .95rem; margin: 0 0 10px; font-weight: 800; }
+.more .lecs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.more .lec .t { font-size: .85rem; }
+.leave { border-top: 1px dashed var(--rule); padding-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 28px; }
+.leave h3 { grid-column: 1 / -1; margin: 0 0 4px; font-size: 1rem; font-weight: 800; }
+.leave ul { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.leave li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; font-size: .93rem; line-height: 1.55; }
+.leave li::before { content: ""; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; border: 2.5px solid var(--lc); }
+.pre { margin: 0; font-size: .88rem; color: var(--ink-2); }
+.pre a { color: var(--ink); font-weight: 700; }
+.via { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; font-size: 1rem; font-weight: 800; }
+.via .ln { width: 26px; height: 26px; border-radius: 50%; background: var(--lc); color: var(--on-lc); display: grid; place-items: center; font-family: var(--f-sign); font-weight: 400; font-size: .95rem; }
+.via span { font-weight: 500; color: var(--ink-2); font-size: .88rem; }
+.group { display: flex; flex-direction: column; gap: 12px; }
 
-.teacher { font-size: .9rem; font-weight: 600; display: flex; align-items: baseline; gap: .5rem; }
-.teacher span { font-weight: 400; font-size: .8rem; color: var(--muted); font-family: var(--font-data); }
-footer { color: var(--muted); font-size: .82rem; display: flex; flex-direction: column; gap: .3rem; }
-footer a { color: var(--accent); }
-@media (max-width: 520px) {
-  .board h1 { font-size: 1.55rem; }
-  .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-  .clips .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 이용 안내 */
+.guide { padding-block: 40px 20px; }
+.guide h2 { font-family: var(--f-sign); font-weight: 400; font-size: 1.75rem; margin: 0 0 16px; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.rules li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.rules li::before { content: ""; width: 16px; height: 16px; margin-top: 5px; border-radius: 50%; border: 4px solid var(--lc); }
+.rules b { display: block; margin-bottom: 2px; }
+.rules span { color: var(--ink-2); font-size: .94rem; }
+footer { padding-block: 26px 48px; color: var(--ink-2); font-size: .84rem; display: flex; flex-direction: column; gap: 6px; }
+footer a { color: var(--ink); font-weight: 700; }
+
+@media (max-width: 1080px) {
+  .board.unitv .lsum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lecs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .more .lecs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .board { grid-template-columns: 1fr; }
+  .tab .lt small { display: none; }
+  .tab { padding: 4px 11px 4px 4px; gap: 7px; }
+  .tab .ln { width: 27px; height: 27px; font-size: .95rem; }
+  .tab .sep { margin: 0 1px; }
+  .brand b { display: none; }
+  .home { padding: 7px 11px; }
+  .home .full { display: none; }
+  .home .short { display: inline; }
+}
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .ticket { grid-template-columns: 1fr; }
+  .map { grid-template-columns: 1fr; padding: 16px 16px 8px; }
+  .st { flex-direction: row; text-align: left; align-items: flex-start; }
+  .st::before { top: 50%; left: 19px; width: 10px; height: 100%; }
+  .map.multi .st::before { left: 17px; width: 15px; height: 100%; top: 50%; background: linear-gradient(90deg, var(--l1) 0 20%, var(--l2) 20% 40%, var(--l3) 40% 60%, var(--l4) 60% 80%, var(--l5) 80% 100%); }
+  .stops { padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + 34px); }
+  .stop-o { left: -42px; top: 20px; width: 32px; height: 32px; border-width: 5px; }
+  .stop-o svg { width: 14px; height: 14px; }
+  .stop::before { left: -30px; top: 52px; width: 8px; }
+  .stops.multi .stop::before { left: -32px; width: 12px; }
+  .xfer .xl { display: none; }
+  .sign-top h2 { font-size: 1.55rem; }
+  .st:first-child::after { display: none; }
+  .st button { flex-direction: row; align-items: center; gap: 14px; padding: 6px 0; }
+  .st .here-tag { position: static; order: 3; }
+  .st .meta { display: flex; flex-direction: column; align-items: flex-start; }
+  .st .gr { margin-top: 0; }
+  .lecs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .lec .t { display: block; -webkit-line-clamp: unset; overflow: visible; word-break: keep-all; }
+  .board.unitv .lsum { grid-template-columns: 1fr; }
+  .more .lecs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stop { padding: 18px; }
+  .stop-h { grid-template-columns: minmax(0, 1fr); }
+  .stop-r { justify-content: space-between; }
+  .qs, .rules, .leave ul { grid-template-columns: 1fr; }
+  .bar-in { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 
-<header class="board">
-  <div class="wrap">
-    <a class="crumb" href="../">← 50일 수학 진도표</a>
-    <h1>함수 3회독</h1>
-    <p>중1 좌표평면부터 고1 무리함수까지, 함수만 세 선생님 강의로 세 번 돌립니다. 같은 내용을 다른 설명으로 세 번 들으면 한 선생님 설명에서 놓친 부분이 다른 선생님 설명에서 채워집니다.</p>
-    <div class="rounds-mini" id="mini"></div>
+<header class="bar">
+  <div class="bar-in wrap">
+    <a class="brand" href="#top" aria-label="함수선 맨 위로">
+      <svg viewBox="0 0 38 22" aria-hidden="true"><path d="M3 11h32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="8" cy="11" r="6" fill="var(--surface)" stroke="currentColor" stroke-width="3.5"/><circle cx="30" cy="11" r="6" fill="currentColor"/></svg>
+      <b>함수선</b>
+    </a>
+    <nav class="lines" role="tablist" aria-label="노선 고르기" id="tabs"></nav>
+    <a class="home" href="../"><span class="full">50일 수학 진도표</span><span class="short">진도표</span></a>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="method" aria-labelledby="m-title">
-    <h2 id="m-title">이렇게 들으세요</h2>
-    <ol class="rules">
-      <li><b>① 회독 순서는 정승제 → 수학 맛집 → 수학대왕</b><span>처음엔 왜 그런지 이해하고(정승제), 다음엔 잘게 쪼갠 강의로 빈틈을 메우고(수학 맛집), 마지막엔 단원당 한 편짜리로 빠르게 다시 꿰어 정리합니다(수학대왕).</span></li>
-      <li><b>② 영상 하나 끝나면 백지 3분</b><span>화면을 끄고 공책에 방금 배운 그래프 하나와 한 문장을 씁니다. 안 써지면 그 영상만 다시 봅니다. 듣기만 하면 아는 것 같은 착각이 생겨서, 꺼내 보는 연습이 꼭 필요합니다.</span></li>
-      <li><b>③ 단원이 끝나면 말로 설명하기</b><span>단원마다 있는 「말로 설명할 수 있어야 할 것」을 부모님께 설명해 봅니다. 막힌 항목은 표시해 두고 다음 회독 때 그 부분을 집중해서 듣습니다.</span></li>
-      <li><b>④ 2회독부터는 문제 10개씩</b><span>단원이 끝날 때마다 가지고 있는 교재의 기본 문제(A단계, 확인 문제)를 10개 정도 풉니다. 1회독은 듣기에 집중해도 됩니다.</span></li>
-      <li><b>⑤ 하루 50분 정도</b><span>이 속도면 1회독(약 10시간 30분) 2주, 2회독(약 12시간 30분) 2~3주, 3회독(약 8시간) 1~2주가 걸립니다. 3회독은 1.25배속으로 들어도 됩니다.</span></li>
-      <li><b>⑥ 막히면 같은 단원 다른 선생님</b><span>한 단원이 도저히 안 되면 회독을 기다리지 말고 「단원별로 보기」에서 같은 단원을 다른 선생님 강의로 바로 이어서 봅니다.</span></li>
-    </ol>
+<main id="top">
+  <section class="wrap board" id="board" aria-live="polite"></section>
+  <section class="wrap route" id="route"></section>
+  <div class="wrap" id="diag-wrap"></div>
+  <div class="wrap stops" id="stops"></div>
+  <section class="wrap guide" aria-labelledby="g-title">
+    <h2 id="g-title">함수선 이용 안내</h2>
+    <ul class="rules">
+      <li><div><b>노선은 정승제 → 수학 맛집 → 수학대왕 순서로 타요</b><span>첫 노선에서는 왜 그런지 이해하고, 두 번째 노선에서는 빈틈을 메우고, 세 번째 노선에서는 빠르게 정리해요. 같은 내용을 다른 설명으로 들으면 놓친 곳이 채워져요.</span></div></li>
+      <li><div><b>강의 하나 끝나면 백지 3분</b><span>화면을 끄고 공책에 그래프 하나랑 문장 하나만 써 봐요. 안 써지면 그 강의만 한 번 더 보면 돼요. 듣기만 하면 아는 것 같은 착각이 생기거든요.</span></div></li>
+      <li><div><b>역을 떠나기 전에 소리 내서 설명해요</b><span>역마다 있는 질문을 부모님이나 인형한테 설명해 봐요. 막힌 질문은 표시해 두고 다음 노선에서 그 부분을 집중해서 들어요.</span></div></li>
+      <li><div><b>두 번째 노선부터는 문제 10개</b><span>역이 끝날 때마다 가지고 있는 교재의 기본 문제를 10개쯤 풀어요. 첫 노선은 듣는 데만 집중해도 괜찮아요.</span></div></li>
+      <li><div><b>하루 50분이면 충분해요</b><span>강의 2~3편 정도예요. 이 속도면 첫 노선 2주, 두 번째 노선 2~3주, 세 번째 노선 1~2주쯤 걸려요.</span></div></li>
+      <li><div><b>도저히 모르겠으면 바로 환승</b><span>한 역에서 계속 막히면 다음 노선까지 기다리지 말고 「환승」을 눌러 같은 역을 다른 선생님 강의로 들어 봐요.</span></div></li>
+    </ul>
   </section>
-
-  <section class="diag" aria-labelledby="d-title">
-    <h2 id="d-title">어디서 시작할까요?</h2>
-    <p class="lead">1회독은 처음부터 듣는 것을 권합니다. 2회독부터는 혼자서 확실히 할 수 있는 것만 체크하고, 체크가 빠진 가장 앞 단원부터 들으세요. 체크한 단원도 회독 마지막에 한 번은 훑어봅니다.</p>
-    <ul id="diag-list"></ul>
-    <div class="diag-out" id="diag-out"></div>
-  </section>
-
-  <section class="units" aria-labelledby="u-title">
-    <h2 id="u-title">단원 지도</h2>
-    <p class="lead">함수는 앞 단원 위에 다음 단원이 쌓입니다. 순서를 바꾸지 말고, 카드를 누르면 그 단원으로 이동합니다.</p>
-    <div class="unit-grid" id="unit-grid"></div>
-  </section>
-
-  <section aria-label="강의 목록">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div id="view"></div>
-  </section>
-
-  <footer>
-    <span>유튜브 강의는 각 채널의 공개 재생목록에서 함수 단원만 골랐습니다 (2026년 12월 10일 확인). EBS 강의는 로그인 없이 재생되는 「자막 서비스」 주소만 넣었습니다. 체크 표시는 이 기기의 브라우저에만 저장됩니다.</span>
-    <span>고1부터는 2022 개정 「공통수학1·2」를 배웁니다. 수학대왕 「수학 상·하」와 정승제 「고등예비과정」은 이전 교육과정 이름이지만 함수 단원 내용은 같습니다.</span>
+  <footer class="wrap">
+    <span>모든 강의는 로그인 없이 바로 재생돼요. 유튜브는 각 채널의 공개 재생목록에서, EBS는 「자막 서비스」 공개 페이지에서 함수 단원만 골랐어요 (2026년 12월 10일 확인).</span>
+    <span>고1부터는 2022 개정 「공통수학1·2」를 배워요. 수학대왕 「수학 상·하」와 정승제 「고등예비과정」은 예전 교육과정 이름이지만 함수 내용은 같아요.</span>
+    <span>체크한 내용은 이 기기의 브라우저에만 저장돼요. <a href="../">50일 수학 진도표로 가기</a></span>
   </footer>
 </main>
 
@@ -235,107 +402,268 @@ ROUNDS.find(r => r.k === "r2").u.u4.note = "21강 판별식은 이차방정식 �
 ROUNDS.find(r => r.k === "r2").u.u7.note = "44·45강 유리식은 분수식 계산입니다. 유리함수 그래프를 표준형으로 바꿀 때 필요합니다.";
 ROUNDS.find(r => r.k === "r3").u.u4.note = "수학대왕 「수학 상」은 2015 개정 이름이지만 이 단원 내용은 공통수학1과 같습니다.";
 
-const KEY = "fn3-done";
-let done = {};
-try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
-let view = "r1";
-try { view = localStorage.getItem("fn3-view") || "r1"; } catch (e) {}
+
+const ICON = {
+  play: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L7.2 3.5A.8.8 0 0 0 6 4.2z" fill="currentColor"/></svg>',
+  check: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ann: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l5 4V4L6 8H3z" fill="currentColor"/><path d="M14 7.5a3.5 3.5 0 0 1 0 5M16 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  chev: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const xmark = (a, b) => `<svg class="xm" viewBox="0 0 24 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="var(--surface)" stroke="${a}" stroke-width="3"/><circle cx="16" cy="8" r="5.5" fill="var(--surface)" fill-opacity=".6" stroke="${b}" stroke-width="3"/></svg>`;
+const PEN = '<svg class="ok" viewBox="0 0 64 52" aria-hidden="true"><path class="under" d="M7 28c5 4 9 9 13 15C27 28 39 15 57 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="pen" d="M7 28c5 4 9 9 13 15C27 28 39 15 57 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LINE = {
+  r1: {c: "--l1", n: "1", short: "정승제", tag: "1회독",
+       why: "공식보다 ‘왜 그런지’를 먼저 이야기해 주는 선생님이라 첫 노선으로 딱 좋아요. 중학 역은 10~25분 클립, 고1 역은 45분 강의예요."},
+  r2: {c: "--l2", n: "2", short: "수학 맛집", tag: "2회독",
+       why: "한 개념을 10~20분으로 잘게 나눠 줘요. 기울기 3편, 평행이동 4편처럼 막히기 쉬운 곳을 천천히 가서, 첫 노선에서 흐릿했던 곳이 채워져요."},
+  r3: {c: "--l3", n: "3", short: "수학대왕", tag: "3회독",
+       why: "주제마다 한 편으로 꽉 눌러 담았어요. 앞의 두 노선에서 배운 걸 빠르게 다시 꿰는 정리 노선이에요. 1.25배속도 괜찮아요."},
+  r4: {c: "--l4", n: "효", short: "효원쌤", tag: "선택",
+       why: "교재를 펴 놓고 예제까지 같이 풀어요. 한 편이 20~70분으로 길어서, 개념유형·개념원리 교재가 있을 때 골라 타요."},
+  r5: {c: "--l5", n: "E", short: "EBS", tag: "선택",
+       why: "로그인 없이 볼 수 있는 EBS 강의예요. 개념과 문제 풀이를 같이 해서 길어요. 처음부터 다 타기보다 막힌 역만 골라 들어도 충분해요."}
+};
+const UNIT = {
+  u1: {s: "좌표·비례", n: "좌표평면과 정비례·반비례",
+       c: ["점 (3, −2)를 찍고 몇 사분면인지 말할 수 있어요", "y = ax는 원점을 지나는 직선이고, a의 부호가 기울어진 방향을 정해요", "y = a/x는 x와 y를 곱한 값이 늘 a인 곡선이에요"],
+       dq: "점 (3, −2)를 찍고, y = 2x와 y = 6/x의 그래프 모양을 그릴 수 있어요"},
+  u2: {s: "일차함수", n: "일차함수",
+       c: ["x 하나에 y가 딱 하나씩 정해지면 함수예요", "기울기는 (y의 증가량) ÷ (x의 증가량)이에요", "x절편, y절편을 구해서 그래프를 그릴 수 있어요", "두 점이 주어지면 직선의 식을 구할 수 있어요", "연립방정식의 해는 두 직선이 만나는 점이에요"],
+       dq: "두 점 (1, 3), (3, 7)을 지나는 직선의 식을 구할 수 있어요"},
+  u3: {s: "이차함수", n: "이차함수",
+       c: ["y = ax²에서 a가 크면 폭이 좁아지고, 음수면 아래로 볼록해요", "y = a(x − p)² + q의 꼭짓점은 (p, q), 축은 x = p예요", "y = ax² + bx + c를 완전제곱식으로 바꿔 꼭짓점을 찾을 수 있어요", "꼭짓점과 한 점을 알면 식을 세울 수 있어요"],
+       dq: "y = x² − 4x + 1을 y = (x − 2)² − 3으로 바꾸고 꼭짓점을 말할 수 있어요"},
+  u4: {s: "이차함수 활용", n: "이차방정식과 이차함수",
+       c: ["이차방정식의 실근은 그래프가 x축과 만나는 점의 x좌표예요", "판별식 D의 부호로 x축과 몇 번 만나는지 알 수 있어요", "이차함수와 직선이 만나는지도 판별식으로 따질 수 있어요", "x의 범위가 정해지면 꼭짓점이 범위 안인지 밖인지 보고 최댓값·최솟값을 구해요"],
+       dq: "y = x² − 2x − 3이 x축과 만나는 점을 구하고, 0 ≤ x ≤ 3에서 최솟값을 구할 수 있어요"},
+  u5: {s: "함수·합성·역", n: "함수, 합성함수, 역함수",
+       c: ["정의역, 공역, 치역이 각각 뭔지 말할 수 있어요", "일대일함수와 일대일대응의 차이를 그림으로 설명할 수 있어요", "(f∘g)(x)는 g를 먼저 계산하고 그 결과를 f에 넣어요", "역함수는 일대일대응일 때만 있고, x와 y를 바꿔서 구해요", "y = f(x)와 y = f⁻¹(x)의 그래프는 y = x에 대칭이에요"],
+       dq: "f(x) = 2x + 1의 역함수를 구하고, f(g(x))가 무슨 뜻인지 말할 수 있어요"},
+  u6: {s: "평행·대칭이동", n: "평행이동과 대칭이동",
+       c: ["x축 방향으로 a만큼 옮기면 식의 x 자리에 x − a를 넣어요 (부호가 반대로 보이는 이유도요)", "x축 대칭은 y를 −y로, y축 대칭은 x를 −x로 바꿔요", "y = x 대칭은 x와 y를 서로 바꿔요"],
+       dq: "y = x²의 그래프를 x축 방향으로 2, y축 방향으로 −1만큼 옮긴 식을 쓸 수 있어요"},
+  u7: {s: "유리함수", n: "유리함수",
+       c: ["y = k/x의 그래프와 점근선(x축, y축)을 그릴 수 있어요", "y = k/(x − p) + q의 점근선은 x = p, y = q예요", "분수식을 나눗셈으로 바꿔 표준형으로 만들 수 있어요"],
+       dq: "y = 1/(x − 2) + 3의 점근선을 말하고 그래프를 그릴 수 있어요"},
+  u8: {s: "무리함수", n: "무리함수",
+       c: ["근호 안이 0 이상이어야 해서 정의역이 정해져요", "y = √(ax)가 a의 부호에 따라 어느 쪽으로 뻗는지 알아요", "y = √(a(x − p)) + q는 점 (p, q)에서 출발해요"],
+       dq: "y = √(x + 1) − 2의 정의역과 그래프가 시작하는 점을 말할 수 있어요"}
+};
+const NOTE = {
+  r1: {u1: "이 역엔 정승제 선생님 영상이 없어서, EBS 공식 유튜브 「수학의 답」의 5분짜리 개념 영상으로 대신했어요.",
+       u5: "27강은 앞 26분이 명제라서, 누르면 함수가 시작하는 26분부터 바로 재생돼요."},
+  r2: {u4: "21강 판별식은 이차방정식 단원이지만, 24강부터 이어지는 그래프 해석에 바로 쓰여서 함께 들어요.",
+       u7: "44·45강 유리식은 분수식 계산이에요. 유리함수 그래프를 표준형으로 바꿀 때 꼭 필요해요."},
+  r3: {u4: "수학대왕 「수학 상」은 예전 교육과정 이름이지만, 이 역 내용은 공통수학1과 같아요."},
+  r4: {},
+  r5: {u2: "41~43강, 46~48강은 문제 풀이 마무리 강의예요.", u3: "47~49강, 54~56강은 문제 풀이 마무리 강의예요.",
+       u4: "앞 두 강은 박자영 선생님, 뒤 네 강은 정승제 선생님이에요. 27강은 절댓값 부등식을 그래프로 푸는 내용이라 여유 있을 때 들어요.",
+       u7: "세 강에 걸쳐 유리함수와 무리함수를 함께 다뤄요.", u8: "무리함수 개념은 앞 역의 51~53강에 있어요. 54·55강은 함수 전체 문제 풀이예요."}
+};
+const PRE_NAME = {s34: "일차방정식", s35: "연립방정식", s25: "완전제곱식 인수분해", s22: "곱셈공식", s37: "이차방정식 풀이", s38: "근의 공식과 판별식"};
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let done = store.get("fn3-done", {}) || {};
+let diag = store.get("fn3-diag", {}) || {};
+let view = (() => { try { return localStorage.getItem("fn3-view") || "r1"; } catch (e) { return "r1"; } })();
+if (view !== "unit" && !ROUNDS.some(r => r.k === view)) view = "r1";
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-const hm = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? `${h}시간 ${m}분` : `${m}분`; };
+const hm = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? (m ? `${h}시간 ${m}분` : `${h}시간`) : `${m}분`; };
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b; };
 const itemId = i => i.y || "e" + i.u.split("/").pop();
-const allItems = r => Object.values(r.u).flatMap(u => u.main);
+const key = (r, i) => r.k + ":" + itemId(i);
+const lcv = r => `var(${LINE[r.k].c})`;
+const items = (r, uk) => (r.u[uk] ? r.u[uk].main : []);
+const all = r => UNITS.flatMap(u => items(r, u.k));
+const isDone = (r, i) => !!done[key(r, i)];
+const unitFull = (r, uk) => { const it = items(r, uk); return it.length > 0 && it.every(i => isDone(r, i)); };
+const nextOf = r => { for (const u of UNITS) for (const i of items(r, u.k)) if (!isDone(r, i)) return {u, i}; return null; };
+const href = i => i.y ? `https://www.youtube.com/watch?v=${i.y}${i.at ? `&t=${i.at}s` : ""}` : i.u;
+const thumbSrc = i => i.y ? `../thumbs/${i.y}.jpg` : `../thumbs/e${i.u.split("/").pop()}.jpg`;
+const srcLine = (r, i) => i.c ? i.c : (i.y && r.k === "r1" && /고등예비과정/.test(i.t) ? "정승제 · 고등예비과정" : "");
 
-function card(r, i, small) {
-  const id = r.k + ":" + itemId(i), on = !!done[id];
-  const href = i.y ? `https://www.youtube.com/watch?v=${i.y}${i.at ? `&t=${i.at}s` : ""}` : i.u;
-  const shot = i.y
-    ? `<span class="shot"><img src="../thumbs/${i.y}.jpg" alt="" loading="lazy" width="320" height="180"><small>${mmss(i.s)}</small></span>`
-    : `<span class="shot"><img src="../thumbs/e${i.u.split("/").pop()}.jpg" alt="" loading="lazy" width="320" height="180"><span class="badge">EBS</span><small>${mmss(i.s)}</small></span>`;
-  const check = small ? "" : `<label class="vrow"><input type="checkbox" data-id="${id}" ${on ? "checked" : ""}> 다 들었어요</label>`;
-  return `<li class="vid${on ? " done" : ""}" data-card="${id}"><a href="${href}" target="_blank" rel="noopener">${shot}<span class="vtitle">${esc(i.t)}</span>${i.c ? `<span class="vsrc">${esc(i.c)}</span>` : ""}</a>${check}</li>`;
+function thumb(i, withOk, isNext) {
+  return `<span class="thumb"><img src="${thumbSrc(i)}" alt="" loading="lazy" width="320" height="180">${i.y ? "" : '<span class="ebs">EBS</span>'}${isNext ? '<span class="nxb">다음</span>' : ""}<span class="dur">${mmss(i.s)}</span>${withOk ? PEN : ""}</span>`;
 }
-function unitBlock(u, inner, total) {
-  const pre = u.pre ? `<p class="pre">먼저 알아야 할 것: ${u.pre.map(([n, k]) => `<a href="../#row-${k}">${esc(n)}</a>`).join(", ")} (50일 수학 진도표로 이동)</p>` : "";
-  return `<div class="ublock" id="blk-${u.k}"><div class="uhead"><span class="g">${esc(u.g)}</span><h3>${esc(u.n)}</h3>${total ? `<span class="t">${total}</span>` : ""}</div>${inner}${pre}
-    <div class="checks"><b>이 단원이 끝나면 말로 설명할 수 있어야 할 것</b><ul>${u.c.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+function lecCard(r, i, nextKey, small) {
+  const k = key(r, i), on = !!done[k], isNext = k === nextKey;
+  const src = srcLine(r, i);
+  const got = small ? "" : `<label class="got"><input type="checkbox" data-id="${k}" ${on ? "checked" : ""}><span class="bx">${ICON.check}</span>${on ? "들었어요" : "다 들었어요"}</label>`;
+  return `<li class="lec${on ? " done" : ""}${isNext ? " next" : ""}" data-card="${k}" style="--lc:${lcv(r)}">
+    <a href="${href(i)}" target="_blank" rel="noopener">${thumb(i, !small, isNext)}<span class="t">${esc(i.t)}</span>${src ? `<span class="s">${esc(src)}</span>` : ""}</a>${got}</li>`;
 }
-const unknown = list => { const n = list.filter(i => !i.s).length; return n ? ` (시간 표시 없는 ${n}강 제외)` : ""; };
-function renderRound(r) {
-  const items = allItems(r), sec = items.reduce((a, i) => a + i.s, 0);
-  let h = `<div class="round-head"><h2>${esc(r.name)}</h2><span class="meta">${esc(r.src)} · ${items.length}편 · 약 ${hm(sec)}${unknown(items)}</span><p>${esc(r.why)}</p>${r.how ? `<p class="note">${esc(r.how)}</p>` : ""}</div>`;
-  for (const u of UNITS) {
-    const b = r.u[u.k]; if (!b) continue;
-    const t = b.main.reduce((a, i) => a + i.s, 0);
-    let inner = `<ul class="vids">${b.main.map(i => card(r, i)).join("")}</ul>`;
-    if (b.note) inner += `<p class="note">${esc(b.note)}</p>`;
-    if (b.clips) inner += `<div class="clips"><p class="subhead">짧게 다시 보기 · 정승제 유튜브 클립 (선택)</p><ul class="vids">${b.clips.map(i => card(r, i, true)).join("")}</ul></div>`;
-    h += unitBlock(u, inner, `${b.main.length}편` + (t ? ` · ${hm(t)}${unknown(b.main)}` : ""));
+
+function renderTabs() {
+  const tabs = ROUNDS.map(r => {
+    const L = LINE[r.k];
+    return `<button type="button" class="tab" role="tab" data-view="${r.k}" aria-selected="${view === r.k}" style="--lc:${lcv(r)}"><span class="ln">${L.n}</span><span class="lt"><b>${esc(L.short)}</b><small>${L.tag}</small></span></button>`;
+  });
+  tabs.splice(3, 0, '<span class="sep" aria-hidden="true"></span>');
+  tabs.push('<span class="sep" aria-hidden="true"></span>', `<button type="button" class="tab" role="tab" data-view="unit" aria-selected="${view === "unit"}" style="--lc:var(--lx)">${xmark("var(--l1)", "var(--l2)")}<span class="lt"><b>환승 지도</b><small>역별로 보기</small></span></button>`);
+  const t = document.getElementById("tabs");
+  t.innerHTML = tabs.join("");
+  const fade = () => t.classList.toggle("more", t.scrollWidth - t.clientWidth - t.scrollLeft > 4);
+  fade(); t.onscroll = fade; window.onresize = fade;
+  const sel = t.querySelector('[aria-selected="true"]'); if (sel && t.scrollWidth > t.clientWidth) t.scrollLeft = Math.max(0, sel.offsetLeft - 40);
+}
+
+function renderBoard() {
+  const el = document.getElementById("board");
+  el.classList.toggle("unitv", view === "unit");
+  const prog = r0 => { if (!r0) return ""; const it = all(r0), n = it.filter(i => isDone(r0, i)).length, left = it.filter(i => !isDone(r0, i)).reduce((a, i) => a + i.s, 0);
+    return `<div class="prog"><p class="num"><b>${n}</b> / ${it.length}편 들었어요${left ? ` <span>· 남은 시간 약 ${hm(left)}</span>` : ""}</p><span class="pbar" aria-hidden="true"><i style="width:${n / it.length * 100}%"></i></span></div>`; };
+  const cur = ROUNDS.find(x => x.k === view);
+  const today = `<aside class="today" aria-labelledby="t-title">${prog(cur)}<h2 id="t-title">오늘의 50분</h2><ol class="steps">
+      <li><span class="dot">1</span><div><b>강의 한 편 보기</b><span>‘다음 역’ 강의 하나부터 들어요. 다 보면 「다 들었어요」를 눌러요.</span></div></li>
+      <li><span class="dot">2</span><div><b>백지 3분</b><span>화면 끄고, 그래프 하나랑 문장 하나만 공책에 써 봐요.</span></div></li>
+      <li><span class="dot">3</span><div><b>말로 설명해 보기</b><span>역이 끝나면 아래 질문을 소리 내서 설명해 봐요.</span></div></li>
+    </ol><p class="tip">두 번째 노선부터는 역마다 기본 문제 10개도 풀어요.</p></aside>`;
+  if (view === "unit") {
+    document.body.style.setProperty("--lc", "var(--lx)");
+    const sum = ROUNDS.map(r0 => { const it = all(r0), n = it.filter(i => isDone(r0, i)).length;
+      return `<li style="--lc:${lcv(r0)}"><button type="button" data-view="${r0.k}"><span class="ln">${LINE[r0.k].n}</span><b>${esc(LINE[r0.k].short)}선<small>${LINE[r0.k].tag}</small></b><span class="num">${n} / ${it.length}편</span><span class="pbar" aria-hidden="true"><i style="width:${n / it.length * 100}%"></i></span></button></li>`; }).join("");
+    el.innerHTML = `<div class="next"><h1>환승 지도</h1><p class="sub">다섯 노선이 같은 8개 역을 지나가요. 아래에서 역을 고르면 그 역의 강의를 선생님별로 볼 수 있어요. 설명이 잘 안 와닿으면 다른 노선으로 갈아타 보세요. 여기서 체크해도 각 노선에 그대로 반영돼요.</p></div>
+      <aside class="today" aria-labelledby="ls-title"><h2 id="ls-title">노선별 진도</h2><ul class="lsum">${sum}</ul></aside>`;
+    return;
   }
-  return h;
-}
-function renderByUnit() {
-  let h = `<div class="round-head"><h2>단원별로 보기</h2><p>같은 단원을 선생님별로 나란히 놓았습니다. 한 단원이 막힐 때 다른 선생님 설명으로 바로 넘어가세요. 여기서 체크해도 각 회독 진도에 그대로 반영됩니다.</p></div>`;
-  for (const u of UNITS) {
-    let inner = "";
-    for (const r of ROUNDS) {
-      const b = r.u[u.k]; if (!b) continue;
-      const t = b.main.reduce((a, i) => a + i.s, 0);
-      inner += `<p class="teacher">${esc(r.name)}<span>${b.main.length}편${t ? ` · ${hm(t)}${unknown(b.main)}` : ""}</span></p><ul class="vids">${b.main.map(i => card(r, i)).join("")}</ul>`;
-    }
-    h += unitBlock(u, inner, "");
+  const r = ROUNDS.find(x => x.k === view), L = LINE[r.k];
+  document.body.style.setProperty("--lc", lcv(r));
+  const nx = nextOf(r);
+  if (!nx) {
+    const idx = ROUNDS.indexOf(r), nr = ROUNDS[idx + 1];
+    el.innerHTML = `<div class="next"><h1><em>${esc(L.short)}선</em> 완주했어요!</h1><p class="sub">8개 역을 모두 돌았어요. 정말 수고했어요.</p>
+      <div class="done-all"><p>${nr ? `다음 노선은 ${esc(LINE[nr.k].short)}선이에요. 같은 역을 다른 설명으로 한 번 더 돌아요.` : "이제 문제 풀이로 넘어가도 좋아요. 헷갈리는 역만 환승 지도에서 다시 골라 들어요."}</p>
+      ${nr ? `<button type="button" class="ghost" data-view="${nr.k}">${esc(LINE[nr.k].short)}선 타기</button>` : `<button type="button" class="ghost" data-view="unit">환승 지도 열기</button>`}</div></div>${today}`;
+    return;
   }
-  return h;
+  const U = UNIT[nx.u.k], i = nx.i, src = srcLine(r, i);
+  el.innerHTML = `<div class="next">
+      <h1>다음 역은 <em>${esc(U.s)}</em>${josa(U.s, "이에요", "예요")}</h1>
+      <p class="sub">${U.n !== U.s ? esc(U.n) + " · " : ""}${esc(nx.u.g)} · <span class="eq">${esc(nx.u.eq)}</span><br>오늘은 이 강의부터 들어요.</p>
+      <div class="ticket">
+        <a href="${href(i)}" target="_blank" rel="noopener" aria-label="${esc(i.t)} 강의 열기">${thumb(i, false, false)}</a>
+        <div>
+          <h2>${esc(i.t)}</h2>
+          <p class="src">${esc(L.short)}선 · ${src ? esc(src) + " · " : ""}<span class="num">${hm(i.s)}</span></p>
+          <div class="acts"><a class="go" href="${href(i)}" target="_blank" rel="noopener">${ICON.play}강의 듣기</a>
+          <label class="got"><input type="checkbox" data-id="${key(r, i)}"><span class="bx">${ICON.check}</span>다 들었어요</label></div>
+        </div>
+      </div>
+    </div>${today}`;
 }
-function renderMini() {
-  document.getElementById("mini").innerHTML = ROUNDS.map(r => {
-    const it = allItems(r), n = it.filter(i => done[r.k + ":" + itemId(i)]).length;
-    return `<div><b>${esc(r.tab)}</b><span>${n} / ${it.length}편</span><span class="bar"><i style="width:${n / it.length * 100}%"></i></span></div>`;
+
+let prevFull = {};
+function renderRoute() {
+  const el = document.getElementById("route");
+  if (view === "unit") {
+    el.innerHTML = `<div class="route-h"><h2>환승 노선도</h2><p>5개 노선 · 8개 환승역</p></div><ol class="map multi" style="--lc:var(--lx)">${UNITS.map(u => `<li class="st"><button type="button" data-goto="${u.k}"><span class="o"></span><span class="meta"><span class="nm">${esc(UNIT[u.k].s)}</span><span class="gr">${esc(u.g.split(" · ")[0])}</span></span></button></li>`).join("")}</ol>`;
+    return;
+  }
+  const r = ROUNDS.find(x => x.k === view), L = LINE[r.k], it = all(r);
+  const n = it.filter(i => isDone(r, i)).length, left = it.filter(i => !isDone(r, i)).reduce((a, i) => a + i.s, 0);
+  const nx = nextOf(r), hereK = nx ? nx.u.k : null;
+  const stations = UNITS.map(u => {
+    const ui = items(r, u.k), d = ui.filter(i => isDone(r, i)).length, full = unitFull(r, u.k);
+    const pop = full && prevFull[r.k + u.k] === false ? " pop" : "";
+    prevFull[r.k + u.k] = full;
+    return `<li class="st${full ? " full" : ""}${u.k === hereK ? " here" : ""}${pop}"><button type="button" data-goto="${u.k}" aria-label="${esc(UNIT[u.k].n)} 역으로 이동, ${ui.length}편 중 ${d}편 들음">
+      ${u.k === hereK ? '<span class="here-tag">지금 여기</span>' : ""}<span class="o">${ICON.check}</span><span class="meta"><span class="nm">${esc(UNIT[u.k].s)}</span><span class="gr">${esc(u.g.split(" · ")[0])}</span><span class="pc num">${d} / ${ui.length}편</span></span></button></li>`;
   }).join("");
+  el.innerHTML = `<div class="route-h"><h2>${esc(L.short)}선 노선도</h2><p>${L.tag} · 8개 역</p></div>
+    <p class="why">${esc(L.why)}</p>
+    <ol class="map">${stations}</ol>
+    <div class="legend"><span><i class="f"></i>다 돈 역</span><span><i></i>남은 역</span><span>${xmark("var(--lc)", "var(--lx)")}막히면 역에서 환승: 같은 역을 다른 선생님 강의로 들어요</span></div>`;
 }
-function render() {
-  const tabs = [...ROUNDS.map(r => [r.k, r.tab]), ["unit", "단원별로 보기"]];
-  document.getElementById("tabs").innerHTML = tabs.map(([k, t], i) => (k === "unit" ? `<span class="sep" aria-hidden="true"></span>` : "") + `<button type="button" role="tab" data-view="${k}" aria-selected="${k === view}">${esc(t)}</button>`).join("");
-  const r = ROUNDS.find(x => x.k === view);
-  document.getElementById("view").innerHTML = r ? renderRound(r) : renderByUnit();
-  renderMini();
-}
-document.getElementById("unit-grid").innerHTML = UNITS.map(u => `<button type="button" class="unit-card" data-unit="${u.k}"><span class="g">${esc(u.g)}</span><span class="n">${esc(u.n)}</span><span class="eq">${esc(u.eq)}</span></button>`).join("");
-document.addEventListener("click", e => {
-  const t = e.target.closest("[data-view]");
-  if (t) { view = t.dataset.view; try { localStorage.setItem("fn3-view", view); } catch (err) {} render(); return; }
-  const u = e.target.closest("[data-unit]");
-  if (u) { const el = document.getElementById("blk-" + u.dataset.unit); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
-});
-document.addEventListener("change", e => {
-  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
-  if (e.target.checked) done[id] = 1; else delete done[id];
-  save();
-  document.querySelectorAll(`[data-card="${CSS.escape(id)}"]`).forEach(c => { c.classList.toggle("done", !!done[id]); const cb = c.querySelector("input"); if (cb) cb.checked = !!done[id]; });
-  renderMini();
-});
-let diag = {};
-try { diag = JSON.parse(localStorage.getItem("fn3-diag") || "{}") || {}; } catch (e) { diag = {}; }
-document.getElementById("diag-list").innerHTML = UNITS.map(u => `<li><label><input type="checkbox" data-diag="${u.k}" ${diag[u.k] ? "checked" : ""}><span><span class="g">${esc(u.g)} · ${esc(u.n)}</span>${esc(u.dq)}</span></label></li>`).join("");
+
 function renderDiag() {
   const first = UNITS.find(u => !diag[u.k]);
-  document.getElementById("diag-out").innerHTML = first
-    ? `<span>시작할 단원: <b>${esc(first.g)} · ${esc(first.n)}</b></span><button type="button" data-goto="${first.k}">이 단원으로 이동</button>`
-    : `<span>모두 체크했습니다. 3회독 「수학대왕」으로 빠르게 정리하고 문제 풀이로 넘어가세요.</span>`;
+  document.getElementById("diag-wrap").innerHTML = `<details class="diag" id="diag"${store.get("fn3-diag-open", false) ? " open" : ""}>
+    <summary>${ICON.chev}어디서 탈까요?<span>두 번째 노선부터 써요</span></summary>
+    <div class="diag-body">
+      <p>첫 노선은 처음 역부터 타는 걸 추천해요. 두 번째 노선부터는 혼자서도 확실히 할 수 있는 것만 골라 봐요. 체크가 빠진 첫 역에서 타면 돼요. 체크한 역도 노선 마지막에 한 번은 훑어봐요.</p>
+      <ul class="qs">${UNITS.map(u => `<li><label><input type="checkbox" data-diag="${u.k}" ${diag[u.k] ? "checked" : ""}><span><span class="chip">${esc(UNIT[u.k].s)}</span>${esc(UNIT[u.k].dq)}</span></label></li>`).join("")}</ul>
+      <div class="board-out">${first
+        ? `<span><b>${esc(UNIT[first.k].s)}역</b>에서 타면 돼요</span><button type="button" class="ghost" data-goto="${first.k}">그 역으로 가기</button>`
+        : `<span><b>전부 체크했어요!</b> 수학대왕선으로 빠르게 정리하고 문제 풀이로 넘어가요.</span><button type="button" class="ghost" data-view="r3">수학대왕선 타기</button>`}</div>
+    </div></details>`;
 }
-document.getElementById("diag-list").addEventListener("change", e => {
-  const k = e.target.dataset.diag; if (!k) return;
-  if (e.target.checked) diag[k] = 1; else delete diag[k];
-  try { localStorage.setItem("fn3-diag", JSON.stringify(diag)); } catch (err) {}
-  renderDiag();
+
+function stopHead(u, right, multi) {
+  const U = UNIT[u.k], ix = UNITS.indexOf(u), pv = UNITS[ix - 1], nx = UNITS[ix + 1];
+  const band = multi
+    ? `<div class="sign-band"><span>환승역 · 5개 노선</span><span class="dots">${ROUNDS.map(r => `<i style="background:${lcv(r)}"></i>`).join("")}</span></div>`
+    : `<div class="sign-band"><span>${pv ? "← " + esc(UNIT[pv.k].s) : "출발역"}</span><span>${nx ? esc(UNIT[nx.k].s) + " →" : "종착역"}</span></div>`;
+  return `<span class="stop-o">${ICON.check}</span><div class="stop-h"><div class="sign"><div class="sign-top"><h2>${esc(U.n)}</h2><p>${esc(u.g)} · <span class="eq">${esc(u.eq)}</span></p></div>${band}</div>${right}</div>`;
+}
+function leave(u) {
+  const pre = u.pre ? `<p class="pre">타기 전에 필요한 것: ${u.pre.map(([n, k]) => `<a href="../#row-${k}">${esc(PRE_NAME[k] || n)}</a>`).join(", ")} (50일 수학 진도표로 이동)</p>` : "";
+  return `<div class="leave"><h3>이 역을 떠나기 전에, 말로 설명해 봐요</h3><ul>${UNIT[u.k].c.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>${pre}`;
+}
+function renderStops() {
+  const el = document.getElementById("stops");
+  el.classList.toggle("multi", view === "unit");
+  if (view === "unit") {
+    el.innerHTML = UNITS.map(u => {
+      const groups = ROUNDS.map(r => {
+        const it = items(r, u.k); if (!it.length) return "";
+        const nk = (nextOf(r) || {}).i ? key(r, nextOf(r).i) : "";
+        return `<div class="group" style="--lc:${lcv(r)}"><h3 class="via"><span class="ln">${LINE[r.k].n}</span>${esc(LINE[r.k].short)}선<span>${it.length}편 · ${hm(it.reduce((a, i) => a + i.s, 0))}</span></h3><ul class="lecs">${it.map(i => lecCard(r, i, nk)).join("")}</ul></div>`;
+      }).join("");
+      return `<section class="stop" id="blk-${u.k}" style="--lc:var(--lx)">${stopHead(u, "", true)}${groups}${leave(u)}</section>`;
+    }).join("");
+    return;
+  }
+  const r = ROUNDS.find(x => x.k === view), nx = nextOf(r), nk = nx ? key(r, nx.i) : "";
+  el.innerHTML = UNITS.map(u => {
+    const b = r.u[u.k]; if (!b) return "";
+    const it = b.main, d = it.filter(i => isDone(r, i)).length, t = it.reduce((a, i) => a + i.s, 0);
+    const note = NOTE[r.k] && NOTE[r.k][u.k];
+    const right = `<div class="stop-r"><span class="pc num"><b>${d}</b> / ${it.length}편 · ${hm(t)}</span><button type="button" class="xfer" data-xfer="${u.k}">${xmark("var(--lc)", "var(--lx)")}<span class="xl">다른 선생님으로 </span>환승</button></div>`;
+    const more = b.clips ? `<div class="more"><h3>더 짧게 다시 보고 싶으면 (정승제 클립)</h3><ul class="lecs">${b.clips.map(i => lecCard(r, i, "", true)).join("")}</ul></div>` : "";
+    return `<section class="stop${unitFull(r, u.k) ? " full" : ""}${nx && nx.u.k === u.k ? " here" : ""}" id="blk-${u.k}">${stopHead(u, right)}<ul class="lecs">${it.map(i => lecCard(r, i, nk)).join("")}</ul>${note ? `<p class="ann">${ICON.ann}<span>${esc(note)}</span></p>` : ""}${more}${leave(u)}</section>`;
+  }).join("");
+}
+
+function renderAll() { renderTabs(); renderBoard(); renderRoute(); renderDiag(); renderStops(); }
+function goto(uk) {
+  const el = document.getElementById("blk-" + uk);
+  if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}
+function setView(v, uk) {
+  view = v; try { localStorage.setItem("fn3-view", v); } catch (e) {}
+  renderAll();
+  if (uk) requestAnimationFrame(() => goto(uk)); else window.scrollTo({top: 0});
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-view]"); if (t) { setView(t.dataset.view); return; }
+  const x = e.target.closest("[data-xfer]"); if (x) { setView("unit", x.dataset.xfer); return; }
+  const g = e.target.closest("[data-goto]"); if (g) { goto(g.dataset.goto); }
 });
-document.getElementById("diag-out").addEventListener("click", e => {
-  const k = e.target.dataset && e.target.dataset.goto; if (!k) return;
-  const el = document.getElementById("blk-" + k);
-  if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.id) {
+    if (t.checked) done[t.dataset.id] = 1; else delete done[t.dataset.id];
+    store.set("fn3-done", done);
+    const y = window.scrollY;
+    renderBoard(); renderRoute(); renderStops();
+    window.scrollTo({top: y});
+  } else if (t.dataset && t.dataset.diag) {
+    if (t.checked) diag[t.dataset.diag] = 1; else delete diag[t.dataset.diag];
+    store.set("fn3-diag", diag);
+    const y = window.scrollY; renderDiag(); window.scrollTo({top: y});
+  }
 });
-renderDiag();
-render();
+document.addEventListener("toggle", e => { if (e.target.id === "diag") store.set("fn3-diag-open", e.target.open); }, true);
+document.getElementById("tabs").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const tabs = [...document.querySelectorAll(".tab")], i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); e.preventDefault();
+});
+renderAll();
 </script>
 </html>
