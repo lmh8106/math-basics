@@ -82,10 +82,11 @@ ol.list { list-style: none; margin: 0; padding: 0; }
 .clip .shot { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--clip-soft); border: 1px solid var(--line); }
 .clip .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clip .shot small { position: absolute; right: 4px; bottom: 4px; background: #111a16; color: #f1f5ee; padding: 0 .3rem; border-radius: 3px; }
-.clip > span:last-child { color: var(--fg); font-weight: 400; line-height: 1.35; font-size: .85rem; }
-.clip > span:last-child::before { content: "▶ "; font-size: .65rem; color: var(--clip); }
+.clip > span:nth-child(2) { color: var(--fg); font-weight: 400; line-height: 1.35; font-size: .85rem; }
+.clip > span:nth-child(2)::before { content: "▶ "; font-size: .65rem; color: var(--clip); }
+.clip .src { font-style: normal; font-size: .72rem; color: var(--muted); }
 .clip small, .search small { font-family: var(--font-data); font-size: .75rem; color: var(--muted); white-space: nowrap; }
-.clip:hover > span:last-child, .search:hover { text-decoration: underline; }
+.clip:hover > span:nth-child(2), .search:hover { text-decoration: underline; }
 .search { color: var(--muted); border: 1px dashed var(--line); }
 .row.done .title { color: var(--done); text-decoration: line-through; }
 .flag { font-size: .78rem; color: var(--muted); }
@@ -118,6 +119,7 @@ footer { color: var(--muted); font-size: .82rem; }
       <li>45분짜리 전체 강의는 유튜브에 없습니다. 전체 강의는 <a href="https://www.ebsi.co.kr/" target="_blank" rel="noopener">EBSi(ebsi.co.kr)</a>에서 무료로 들을 수 있습니다.</li>
       <li>유튜브에 있는 것은 EBSi 공식 채널이 올린 8~30분 길이의 「#정승제의50일수학」 클립입니다. 강의 일부를 잘라낸 영상이라 예습·복습용으로 좋습니다.</li>
       <li>클립은 영상 제목을 보고 강의에 맞춘 것입니다. 범위가 강의와 정확히 같지 않을 수 있습니다.</li>
+      <li>50일 수학 클립이 없는 강에는 같은 정승제 선생님의 다른 시리즈(EBSi 「정승제의 수학개념」, 승제튜브 「아무나 수학」) 클립을 넣고, 썸네일 아래에 출처를 적었습니다. 자막으로 내용을 확인했습니다.</li>
       <li>맞는 클립이 없는 강에는 유튜브 검색 링크를 넣었습니다. 체크 표시는 이 브라우저에만 저장됩니다.</li>
     </ul>
   </div>
@@ -142,7 +144,7 @@ footer { color: var(--muted); font-size: .82rem; }
     <ol class="list" id="l-extra"></ol>
   </section>
 
-  <footer>클립 출처: 유튜브 EBSi 채널 (2026년 12월 9일 확인). 강의 목록: EBSi 강좌 페이지 기준.</footer>
+  <footer>클립 출처: 유튜브 EBSi 채널 (2026년 12월 10일 확인). 강의 목록: EBSi 강좌 페이지 기준.</footer>
 </main>
 
 <script>
@@ -162,7 +164,7 @@ const SANG = [
 ["12","제곱근의 뜻(1)","44:48",[["gWuykLl6auk","도대체 루트가 뭐냐? 제곱근 정복",1197]]],
 ["13","제곱근의 뜻(2)","44:49",[["5shf9ab9nGE","‘제곱근’ 완벽 요약",1303]]],
 ["14","실수의 대소관계, 제곱근의 곱셈과 나눗셈","47:09",[]],
-["15","분모의 유리화, 제곱근의 덧셈과 뺄셈","43:41",[]],
+["15","분모의 유리화, 제곱근의 덧셈과 뺄셈","43:41",[["rMXzn-Amzfs","분모의 유리화 (중편)",718,"아무나 수학 · 승제튜브"]]],
 ["16","복소수의 뜻, 복소수의 사칙연산","43:47",[["hch54eTQAh8","허수 i 명강의",1391],["m3kiE9eD6go","허수 i와 복소수를 알아야 하는 이유",996],["lWpV1sOlBSM","모든 복소수는 a+bi의 형태로",1239],["LaBKMhhiLWE","복소수를 가장 빨리 이해하는 지름길",814]]],
 ["17","켤레복소수","43:18",[["sC6OXN-yyL8","켤레복소수의 성질 끝내기",1216]]],
 ["18","다항식의 뜻, 분배법칙","45:35",[["AbOSkFWlZrM","문자의 사용과 식의 계산",1020],["H6treQu1_uY","‘다항식과 일차식’은 식은 죽 먹기",905]]],
@@ -189,11 +191,11 @@ const SANG = [
 ["38","이차방정식의 근의 공식, 판별식","45:18",[["C6buQsgsDhY","이차방정식 근의 공식",625]]],
 ["39","근과 계수와의 관계","43:56",[]],
 ["40","실근의 부호, 고차방정식, 연립방정식","45:35",[["LD_r_l0_OTs","‘고차방정식’ 10분 완성",599]]],
-["41","일차부등식의 풀이","54:57",[]],
-["42","연립부등식, 절댓값 부등식","46:18",[]],
+["41","일차부등식의 풀이","54:57",[["qXoHarzXHu0","일차부등식 풀이부터 연립부등식까지",337,"수학개념 · EBSi"]]],
+["42","연립부등식, 절댓값 부등식","46:18",[["qXoHarzXHu0","일차부등식 풀이부터 연립부등식까지",337,"수학개념 · EBSi"]],"절댓값 부등식을 다룬 클립은 찾지 못했습니다."],
 ["43","연립부등식의 활용","48:11",[]],
 ["44","이차부등식의 풀이","45:00",[]],
-["45","절대 부등식","42:13",[]]
+["45","절대 부등식","42:13",[["Y1S7qfuoUEw","산술기하평균, 두 수의 합과 곱",834,"수학개념 · EBSi"],["UueIkQm6dYk","산술기하평균 제대로 써먹는 법",954,"수학개념 · EBSi"],["hirqKIbvpg4","코시-슈바르츠 부등식",716,"수학개념 · EBSi"]]]
 ];
 const HA = [
 ["01","함수의 뜻","43:09",[["TPeihihmJ9Y","‘함수의 그래프’ 10분 요약",657]]],
@@ -206,9 +208,9 @@ const HA = [
 ["08","함수의 뜻과 그래프","46:43",[["TI75fW6w71k","함수가 되려면 필요한 두 가지 조건",671]]],
 ["09","합성함수의 뜻","46:14",[["jtPiuWPf0Cg","생선님의 합성함수",1429]]],
 ["10","역함수의 뜻","43:26",[["S8ZDUcexPlI","‘역함수’란 무엇인가",597]]],
-["11","역함수의 여러 가지 성질","47:28",[]],
-["12","분수함수의 그래프","46:22",[]],
-["13","무리함수의 그래프(1)","48:33",[]],
+["11","역함수의 여러 가지 성질","47:28",[["or0DCgZ6XGo","역함수의 성질 이해하기",572,"수학개념 · EBSi"],["Hm57NJVfTy0","역함수의 교점 쉽게 구하는 법",752,"수학개념 · EBSi"]]],
+["12","분수함수의 그래프","46:22",[["2HHZ-b2hmFI","‘유리함수’와 ‘무리함수’의 뜻",542,"수학개념 · EBSi"]],"그래프 그리기보다 뜻을 다루는 클립입니다."],
+["13","무리함수의 그래프(1)","48:33",[["2HHZ-b2hmFI","‘유리함수’와 ‘무리함수’의 뜻",542,"수학개념 · EBSi"]],"12강과 같은 클립입니다."],
 ["14","무리함수의 그래프(2)","41:50",[]],
 ["15","여러 가지 삼각형","49:39",[["i9f1jN6aRIk","삼각형의 내각과 외각",772]]],
 ["16","다각형과 정다각형","46:35",[]],
@@ -242,7 +244,7 @@ try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
 const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const clipLink = c => `<a class="clip" href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><span class="shot"><img src="thumbs/${c[0]}.jpg" alt="" loading="lazy" width="320" height="180"><small>${mmss(c[2])}</small></span><span>${esc(c[1])}</span></a>`;
+const clipLink = c => `<a class="clip" href="https://www.youtube.com/watch?v=${c[0]}" target="_blank" rel="noopener"><span class="shot"><img src="thumbs/${c[0]}.jpg" alt="" loading="lazy" width="320" height="180"><small>${mmss(c[2])}</small></span><span>${esc(c[1])}</span>${c[3] ? `<em class="src">${esc(c[3])}</em>` : ""}</a>`;
 
 function build(listId, data, prefix, label) {
   const ol = document.getElementById(listId);
